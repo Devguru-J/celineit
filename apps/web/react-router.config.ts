@@ -2,13 +2,6 @@ import type { Config } from "@react-router/dev/config";
 
 export default {
   ssr: true,
-  // React Router v8 동작을 미리 채택해 future flag 경고 제거.
-  // (앱에 middleware/트레일링슬래시 의존 로직 없고 Vite 6 사용 → 모두 무해)
-  future: {
-    v8_middleware: true,
-    v8_splitRouteModules: true,
-    v8_viteEnvironmentApi: true,
-    v8_passThroughRequests: true,
-    v8_trailingSlashAwareDataRequests: true,
-  },
+  // v7 에서 켜 두었던 future.v8_* 동작(middleware·split route modules·Vite Environment API·
+  // passThroughRequests·trailing slash data requests)은 v8 기본값이다.
 } satisfies Config;
