@@ -1,6 +1,6 @@
 // 로그인 (Supabase Auth password grant). 스플릿 레이아웃: 좌측 브랜드 패널 + 우측 폼.
 // 게이트(workers/auth-gate.ts)가 이 경로만 미인증 통과시킨다.
-import { Form, redirect, useActionData, useNavigation, useSearchParams } from "react-router";
+import { Form, redirect, useActionData, useLoaderData, useNavigation, useSearchParams } from "react-router";
 import { sessionCookies, signInWithPassword } from "~/lib/auth.server";
 
 export function meta() {
@@ -32,55 +32,98 @@ export async function action({ request }: { request: Request }) {
   return redirect(next, { headers });
 }
 
+// 표지 호수: 서비스 시작일(2026-06-27, JST)부터의 일수 + 1. 날짜도 JST 기준.
+const LAUNCH_UTC = Date.UTC(2026, 5, 27);
+const DAY_MS = 86_400_000;
+export function issueLine(now: Date): { vol: number; dateLabel: string } {
+  const jst = new Date(now.getTime() + 9 * 3_600_000);
+  const y = jst.getUTCFullYear();
+  const m = jst.getUTCMonth();
+  const d = jst.getUTCDate();
+  return { vol: Math.floor((Date.UTC(y, m, d) - LAUNCH_UTC) / DAY_MS) + 1, dateLabel: `${y}년 ${m + 1}월 ${d}일` };
+}
+
+// DB 조회 없음(미인증 공개 페이지) — 표지 날짜만 서버에서 계산해 하이드레이션 불일치를 막는다.
+export function loader() {
+  return { issue: issueLine(new Date()) };
+}
+
+// 표지 이미지: 이미 공개된 정적 브랜드 배너만 사용(수집 데이터 노출 금지).
+const COVER = [
+  { src: "/brand-banners/anua.jpg", brand: "Anua", wide: true },
+  { src: "/brand-banners/vt-cosmetics.jpg", brand: "VT Cosmetics", wide: false },
+  { src: "/brand-banners/manyo.jpg", brand: "ma:nyo", wide: false },
+  { src: "/brand-banners/medicube.png", brand: "medicube", wide: true },
+];
+
 export default function Login() {
   const actionData = useActionData<typeof action>();
   const navigation = useNavigation();
   const [searchParams] = useSearchParams();
   const next = safeNext(searchParams.get("next"));
   const submitting = navigation.state !== "idle";
+  const { issue } = useLoaderData<typeof loader>();
 
   return (
     <div className="flex min-h-screen bg-background text-on-surface">
-      {/* ── 좌측 브랜드 패널 (데스크톱 전용) ─────────────────── */}
-      <div className="relative hidden flex-1 overflow-hidden bg-surface-container-low lg:block">
-        {/* 상단 로고 */}
-        <div className="absolute left-10 top-8 flex items-center gap-3">
-          <LogoMark />
-          <span className="font-display text-[20px] font-semibold tracking-tight">
-            <span className="text-primary">Beauty</span> Radar
+      {/* ── 좌측: 매거진 커버 (데스크톱 전용) ─────────────────── */}
+      <div className="hidden min-h-screen flex-1 flex-col bg-surface-container-low px-12 py-10 lg:flex">
+        <div className="flex justify-between text-[12px] font-medium text-on-surface-variant">
+          <span>
+            Vol. {issue.vol} · {issue.dateLabel} 브리핑
           </span>
-          <span className="border-l border-outline-variant pl-3 text-[12px] font-medium text-on-surface-variant">
-            K-뷰티 모니터
-          </span>
+          <span>Japan · K-Beauty</span>
         </div>
+        <div className="mt-2 border-t-2 border-on-surface" />
 
-        {/* 중앙 헤드라인 */}
-        <div className="absolute left-10 top-1/2 max-w-lg -translate-y-1/2">
-          <p className="mb-4 text-[13px] font-semibold text-primary">일본 시장 · 경쟁 광고 모니터링</p>
-          <h1 className="text-[40px] font-bold leading-tight tracking-tight">
-            일본 K-뷰티 경쟁의
-            <br />
-            흐름을 <span className="text-primary">한눈에</span>.
-          </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-on-surface-variant">
-            일본 시장의 K-뷰티 브랜드 광고·콘텐츠·트렌드를 매일 수집해 비교하는 내부
-            인텔리전스 도구입니다.
-          </p>
-          <div className="mt-7 inline-block rounded-lg border border-outline-variant bg-surface px-4 py-2 text-[12px] font-semibold text-on-surface-variant">
-            Meta 광고 · Instagram · X · TikTok
+        <h1 className="mt-6 font-display text-[clamp(76px,8.4vw,128px)] font-semibold leading-[0.9] tracking-[-0.03em]">
+          Beauty
+          <br />
+          <span className="italic text-primary">Radar</span>
+        </h1>
+
+        <div className="mt-10 grid flex-1 grid-cols-12 gap-8">
+          <div className="col-span-4 flex flex-col">
+            <p className="text-[19px] font-bold leading-snug">
+              경쟁사가 어젯밤 낸 광고,
+              <br />
+              오늘 아침 가장 먼저.
+            </p>
+            <p className="mt-3 text-[14px] leading-relaxed text-on-surface-variant">
+              일본 K-뷰티 브랜드의 Meta 광고와 SNS 게시물을 매일 수집해, 집행 일수와 변형 수로 어떤 광고가 살아남는지
+              읽습니다.
+            </p>
+            <p className="mt-auto pt-6 text-[12px] text-outline">Meta 광고 · Instagram · X · TikTok</p>
           </div>
-        </div>
-
-        {/* 하단 캡션 */}
-        <div className="absolute bottom-7 left-10 text-[12px] text-outline">
-          피드 · 위닝 광고 · 트렌드 · 트렌드 뷰어
+          <div className="col-span-8 grid grid-cols-3 content-start gap-4">
+            {COVER.map((c) => (
+              <figure key={c.src} className={c.wide ? "col-span-2" : ""}>
+                <img
+                  src={c.src}
+                  alt={c.brand}
+                  className={`w-full rounded-md object-cover ${c.wide ? "aspect-[1.9/1]" : "aspect-square"}`}
+                />
+                <figcaption className="mt-1.5 text-[12px] font-semibold text-on-surface-variant">{c.brand}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* ── 우측 로그인 패널 ─────────────────────────────────── */}
       <div className="flex w-full items-center justify-center bg-background px-6 lg:w-[520px] lg:shrink-0 lg:border-l lg:border-outline-variant">
         <div className="w-full max-w-[360px] py-16">
-          <div className="flex items-center gap-3">
+          {/* 모바일: 축약 마스트헤드 */}
+          <div className="lg:hidden">
+            <p className="text-[11px] font-medium text-on-surface-variant">
+              Vol. {issue.vol} · {issue.dateLabel} 브리핑
+            </p>
+            <div className="mt-1.5 border-t-2 border-on-surface" />
+            <p className="mt-3 font-display text-[28px] font-semibold leading-none tracking-tight">
+              Beauty <span className="italic text-primary">Radar</span>
+            </p>
+          </div>
+          <div className="hidden items-center gap-3 lg:flex">
             <LogoMark />
             <span className="font-display text-[19px] font-semibold tracking-tight">
               <span className="text-primary">Beauty</span> Radar
@@ -129,7 +172,7 @@ export default function Login() {
               disabled={submitting}
               className="w-full rounded-lg bg-primary py-2.5 text-[14px] font-bold text-on-primary transition-colors hover:bg-primary-fixed disabled:opacity-60"
             >
-              {submitting ? "확인 중…" : "로그인 →"}
+              {submitting ? "확인 중…" : "오늘의 브리핑 보기 →"}
             </button>
             {actionData?.error && (
               <p className="text-[12.5px] text-danger">{actionData.error}</p>
