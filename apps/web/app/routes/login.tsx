@@ -32,8 +32,6 @@ export async function action({ request }: { request: Request }) {
   return redirect(next, { headers });
 }
 
-const GOLD = "#C8A45D";
-
 export default function Login() {
   const actionData = useActionData<typeof action>();
   const navigation = useNavigation();
@@ -42,92 +40,63 @@ export default function Login() {
   const submitting = navigation.state !== "idle";
 
   return (
-    <div className="flex min-h-screen bg-[#141416] text-[#E7E2DC]">
+    <div className="flex min-h-screen bg-background text-on-surface">
       {/* ── 좌측 브랜드 패널 (데스크톱 전용) ─────────────────── */}
-      <div className="relative hidden flex-1 overflow-hidden lg:block">
-        {/* 배경: 그라디언트 + 그리드. /login-hero.jpg 를 public 에 넣으면 사진이 깔린다. */}
-        <div className="absolute inset-0 bg-linear-to-br from-[#1E1C18] via-[#17171A] to-[#0F0F11]" />
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-45"
-          style={{ backgroundImage: "url(/login-hero.jpg)" }}
-        />
-        <div
-          className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage:
-              "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-          }}
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-[#141416] via-transparent to-[#141416]/60" />
-        <div
-          className="absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full opacity-20 blur-3xl"
-          style={{ background: `radial-gradient(circle, ${GOLD}, transparent 70%)` }}
-        />
-
+      <div className="relative hidden flex-1 overflow-hidden bg-surface-container-low lg:block">
         {/* 상단 로고 */}
         <div className="absolute left-10 top-8 flex items-center gap-3">
           <LogoMark />
-          <span className="font-semibold tracking-tight">
-            <span style={{ color: GOLD }}>Beauty</span> Radar
+          <span className="font-display text-[20px] font-semibold tracking-tight">
+            <span className="text-primary">Beauty</span> Radar
           </span>
-          <span className="border-l border-white/20 pl-3 text-[11px] font-medium tracking-[0.2em] text-white/50">
-            K-BEAUTY MONITOR
+          <span className="border-l border-outline-variant pl-3 text-[12px] font-medium text-on-surface-variant">
+            K-뷰티 모니터
           </span>
         </div>
 
         {/* 중앙 헤드라인 */}
         <div className="absolute left-10 top-1/2 max-w-lg -translate-y-1/2">
-          <div className="mb-4 flex items-center gap-2">
-            <span className="h-[3px] w-8" style={{ background: GOLD }} />
-            <span className="h-[3px] w-3 bg-white/30" />
-            <span className="text-[12px] font-semibold tracking-wide text-white/70">
-              Beauty Radar · Japan Market
-            </span>
-          </div>
+          <p className="mb-4 text-[13px] font-semibold text-primary">일본 시장 · 경쟁 광고 모니터링</p>
           <h1 className="text-[40px] font-bold leading-tight tracking-tight">
             일본 K-뷰티 경쟁의
             <br />
-            흐름을 <span style={{ color: GOLD }}>한눈에</span>.
+            흐름을 <span className="text-primary">한눈에</span>.
           </h1>
-          <p className="mt-4 text-[15px] leading-relaxed text-white/60">
+          <p className="mt-4 text-[15px] leading-relaxed text-on-surface-variant">
             일본 시장의 K-뷰티 브랜드 광고·콘텐츠·트렌드를 매일 수집해 비교하는 내부
             인텔리전스 도구입니다.
           </p>
-          <div className="mt-7 inline-block border border-white/15 bg-white/5 px-4 py-2 text-[11px] font-semibold tracking-[0.18em] text-white/70">
-            META ADS · INSTAGRAM · X · TIKTOK
+          <div className="mt-7 inline-block rounded-lg border border-outline-variant bg-surface px-4 py-2 text-[12px] font-semibold text-on-surface-variant">
+            Meta 광고 · Instagram · X · TikTok
           </div>
         </div>
 
         {/* 하단 캡션 */}
-        <div className="absolute bottom-7 left-10 text-[12px] text-white/35">
-          Feed · Winning Ads · Trends · Radar
+        <div className="absolute bottom-7 left-10 text-[12px] text-outline">
+          피드 · 위닝 광고 · 트렌드 · 트렌드 뷰어
         </div>
       </div>
 
       {/* ── 우측 로그인 패널 ─────────────────────────────────── */}
-      <div className="flex w-full items-center justify-center bg-[#111113] px-6 lg:w-[520px] lg:shrink-0 lg:border-l lg:border-white/5">
+      <div className="flex w-full items-center justify-center bg-background px-6 lg:w-[520px] lg:shrink-0 lg:border-l lg:border-outline-variant">
         <div className="w-full max-w-[360px] py-16">
           <div className="flex items-center gap-3">
             <LogoMark />
-            <span className="text-[17px] font-semibold tracking-tight">
-              <span style={{ color: GOLD }}>Beauty</span> Radar
+            <span className="font-display text-[19px] font-semibold tracking-tight">
+              <span className="text-primary">Beauty</span> Radar
             </span>
           </div>
-          <div className="mt-4 flex items-center gap-1.5">
-            <span className="h-[3px] w-8" style={{ background: GOLD }} />
-            <span className="h-[3px] w-2.5 bg-white/25" />
-          </div>
+          <div className="mt-4 h-[3px]" />
 
           <h2 className="mt-5 text-[26px] font-bold tracking-tight">로그인</h2>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-white/50">
+          <p className="mt-2 text-[13.5px] leading-relaxed text-on-surface-variant">
             내부 도구입니다. 권한이 부여된 계정으로만 접근할 수 있습니다.
           </p>
 
           <Form method="post" className="mt-8 space-y-5">
             <input type="hidden" name="next" value={next} />
             <div>
-              <label htmlFor="email" className="mb-1.5 block text-[12.5px] font-semibold text-white/70">
+              <label htmlFor="email" className="mb-1.5 block text-[12.5px] font-semibold text-on-surface-variant">
                 이메일 주소
               </label>
               <input
@@ -138,11 +107,11 @@ export default function Login() {
                 autoFocus
                 autoComplete="username"
                 placeholder="name@company.com"
-                className="w-full rounded-lg border border-white/15 bg-[#17171A] px-3.5 py-2.5 text-[14px] text-[#E7E2DC] placeholder:text-white/25 focus:border-[#C8A45D] focus:outline-hidden"
+                className="w-full rounded-lg border border-outline-variant bg-surface px-3.5 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:border-primary focus:outline-hidden"
               />
             </div>
             <div>
-              <label htmlFor="password" className="mb-1.5 block text-[12.5px] font-semibold text-white/70">
+              <label htmlFor="password" className="mb-1.5 block text-[12.5px] font-semibold text-on-surface-variant">
                 비밀번호
               </label>
               <input
@@ -152,14 +121,13 @@ export default function Login() {
                 required
                 autoComplete="current-password"
                 placeholder="비밀번호를 입력하세요"
-                className="w-full rounded-lg border border-white/15 bg-[#17171A] px-3.5 py-2.5 text-[14px] text-[#E7E2DC] placeholder:text-white/25 focus:border-[#C8A45D] focus:outline-hidden"
+                className="w-full rounded-lg border border-outline-variant bg-surface px-3.5 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:border-primary focus:outline-hidden"
               />
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-lg py-2.5 text-[14px] font-bold text-[#221A06] transition-[filter] hover:brightness-105 disabled:opacity-60"
-              style={{ background: GOLD }}
+              className="w-full rounded-lg bg-primary py-2.5 text-[14px] font-bold text-on-primary transition-colors hover:bg-primary-fixed disabled:opacity-60"
             >
               {submitting ? "확인 중…" : "로그인 →"}
             </button>
@@ -168,9 +136,9 @@ export default function Login() {
             )}
           </Form>
 
-          <div className="mt-8 rounded-lg border border-white/10 bg-white/3 px-4 py-3 text-[12.5px] leading-relaxed text-white/45">
+          <div className="mt-8 rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 text-[12.5px] leading-relaxed text-on-surface-variant">
             계정이 없나요? 가입 코드가 있다면{" "}
-            <a href="/signup" className="font-semibold" style={{ color: GOLD }}>
+            <a href="/signup" className="font-semibold text-primary">
               회원가입
             </a>
             할 수 있습니다. 비밀번호를 잊은 경우 관리자에게 문의하세요.
@@ -183,9 +151,9 @@ export default function Login() {
 
 function LogoMark() {
   return (
-    <span className="flex h-9 w-9 items-center justify-center rounded border border-white/10 bg-black">
+    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-container text-on-primary-container">
       <svg viewBox="0 0 32 32" className="h-5 w-5">
-        <path d="M9 21h14v3H9zM9 15h10v3H9zM9 9h14v3H9z" fill={GOLD} />
+        <path d="M9 21h14v3H9zM9 15h10v3H9zM9 9h14v3H9z" fill="currentColor" />
       </svg>
     </span>
   );

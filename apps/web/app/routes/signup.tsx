@@ -27,10 +27,9 @@ export async function action({ request }: { request: Request }) {
   return redirect("/", { headers });
 }
 
-const GOLD = "#C8A45D";
 const inputCls =
-  "w-full rounded-lg border border-white/15 bg-[#17171A] px-3.5 py-2.5 text-[14px] text-[#E7E2DC] placeholder:text-white/25 focus:border-[#C8A45D] focus:outline-hidden";
-const labelCls = "mb-1.5 block text-[12.5px] font-semibold text-white/70";
+  "w-full rounded-lg border border-outline-variant bg-surface px-3.5 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:border-primary focus:outline-hidden";
+const labelCls = "mb-1.5 block text-[12.5px] font-semibold text-on-surface-variant";
 
 export default function Signup() {
   const actionData = useActionData<typeof action>();
@@ -38,25 +37,22 @@ export default function Signup() {
   const submitting = navigation.state !== "idle";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#141416] px-6 text-[#E7E2DC]">
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 text-on-surface">
       <div className="w-full max-w-[380px] py-16">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded border border-white/10 bg-black">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-container text-on-primary-container">
             <svg viewBox="0 0 32 32" className="h-5 w-5">
-              <path d="M9 21h14v3H9zM9 15h10v3H9zM9 9h14v3H9z" fill={GOLD} />
+              <path d="M9 21h14v3H9zM9 15h10v3H9zM9 9h14v3H9z" fill="currentColor" />
             </svg>
           </span>
-          <span className="text-[17px] font-semibold tracking-tight">
-            <span style={{ color: GOLD }}>Beauty</span> Radar
+          <span className="font-display text-[19px] font-semibold tracking-tight">
+            <span className="text-primary">Beauty</span> Radar
           </span>
         </div>
-        <div className="mt-4 flex items-center gap-1.5">
-          <span className="h-[3px] w-8" style={{ background: GOLD }} />
-          <span className="h-[3px] w-2.5 bg-white/25" />
-        </div>
+        <div className="mt-4 h-[3px]" />
 
         <h2 className="mt-5 text-[26px] font-bold tracking-tight">회원가입</h2>
-        <p className="mt-2 text-[13.5px] leading-relaxed text-white/50">
+        <p className="mt-2 text-[13.5px] leading-relaxed text-on-surface-variant">
           팀에서 공유받은 가입 코드가 있어야 계정을 만들 수 있습니다.
         </p>
 
@@ -80,17 +76,16 @@ export default function Signup() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg py-2.5 text-[14px] font-bold text-[#221A06] transition-[filter] hover:brightness-105 disabled:opacity-60"
-            style={{ background: GOLD }}
+            className="w-full rounded-lg bg-primary py-2.5 text-[14px] font-bold text-on-primary transition-colors hover:bg-primary-fixed disabled:opacity-60"
           >
             {submitting ? "생성 중…" : "계정 만들기"}
           </button>
           {actionData?.error && <p className="text-[12.5px] text-danger">{actionData.error}</p>}
         </Form>
 
-        <p className="mt-6 text-center text-[13px] text-white/45">
+        <p className="mt-6 text-center text-[13px] text-on-surface-variant">
           이미 계정이 있나요?{" "}
-          <Link to="/login" className="font-semibold" style={{ color: GOLD }}>
+          <Link to="/login" className="font-semibold text-primary">
             로그인
           </Link>
         </p>
