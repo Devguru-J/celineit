@@ -1,44 +1,43 @@
 import { Link, useLoaderData } from "react-router";
 import { BarChart, Card, CardHeader, KpiDelta, PlatformChip } from "~/components/ui";
+import { Badge, BriefingAdCard, BriefingAdRow, BriefingPostCard, BriefingStat, FORMAT_LABEL, platformName } from "~/components/briefing";
 import { BrandLogo } from "~/lib/brand-assets";
 import { ACTIVE_PLATFORMS } from "@celine/shared";
-import {
-  buildDashboardAlerts,
-  getDataQualityStatus,
-  getFollowerGrowth,
-  getPlatformMatrix,
-  getRecentChanges,
-  getSummary,
-  type RecentChangeKind,
-} from "~/lib/queries.server";
+import { getBriefing } from "~/lib/briefing.server";
+import { getDb } from "~/lib/db.server";
+import { getFollowerGrowth, getPlatformMatrix, getSummary } from "~/lib/queries.server";
 
 export function meta() {
   return [{ title: "Beauty Radar · 요약" }];
 }
 
 export async function loader() {
-  // 최근 변경(12건)과 데이터 품질은 한 번만 조회하고, 알림과 타임라인(상위 6건)을 거기서 파생한다.
-  const [summary, changes, followerGrowth, matrix, dataQuality] = await Promise.all([
+  const [briefing, summary, followerGrowth, matrix] = await Promise.all([
+    getBriefing(getDb()),
     getSummary(),
-    getRecentChanges(12),
     getFollowerGrowth(),
     getPlatformMatrix(),
-    getDataQualityStatus(),
   ]);
-  const alerts = buildDashboardAlerts(changes, dataQuality);
-  return { ...summary, recent: changes.slice(0, 6), followerGrowth, matrix, alerts, dataQuality };
+  return { briefing, brands: summary.brands, followerGrowth, matrix };
 }
 
-// 이벤트 타입별 표시.
-const CHANGE_META: Record<RecentChangeKind, { icon: string; label: string; cls: string }> = {
-  new_ad: { icon: "campaign", label: "신규 광고 감지", cls: "text-primary bg-primary-container/20" },
-  ad_inactive: { icon: "block", label: "광고 비활성화", cls: "text-error bg-error-container/60" },
-  follower_spike: { icon: "trending_up", label: "팔로워 급증", cls: "text-on-primary-container bg-primary-container" },
-  new_post: { icon: "post_add", label: "신규 게시물", cls: "text-primary bg-primary-container/20" },
-};
+const WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"];
+function dayLabel(date: string) {
+  const d = new Date(`${date}T00:00:00Z`);
+  return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${WEEKDAY[d.getUTCDay()]})`;
+}
+const md = (date: string) => `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}`;
 
 export default function Summary() {
-  const { kpis, recent, brands, followerGrowth, matrix, alerts, dataQuality } = useLoaderData<typeof loader>();
+  const { briefing: b, brands, followerGrowth, matrix } = useLoaderData<typeof loader>();
+  const snsBase = (["instagram", "tiktok", "twitter"] as const)
+    .map((p) => b.base[p])
+    .filter((d): d is string => Boolean(d))
+    .sort()
+    .pop();
+  const baseLine = [b.base.meta_ads && `Meta ${md(b.base.meta_ads)} 수집`, snsBase && `SNS ${md(snsBase)} 수집`]
+    .filter(Boolean)
+    .join(" · ");
   const maxPosts = Math.max(1, ...brands.map((b) => b.postsCount));
   const totalFollowers = followerGrowth.byPlatform.reduce((sum, p) => sum + p.followers, 0);
   const topFollowerPlatform = followerGrowth.byPlatform[0] ?? null;
@@ -61,50 +60,132 @@ export default function Summary() {
 
   return (
     <div className="space-y-card-gap p-4 sm:p-container-padding">
-      <Card className="overflow-hidden">
-        <div className="flex flex-col gap-5 p-4 sm:p-container-padding lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <span className="font-label-caps text-label-caps text-on-surface-variant">요약</span>
-            <h2 className="mt-2 font-metric-lg text-metric-lg text-on-surface">경쟁 브랜드 활동 현황</h2>
-            <p className="mt-2 max-w-[58ch] font-body-md text-body-md text-on-surface-variant">
-              게시물, 광고, 수집 실행 상태를 한 화면에서 확인합니다. 데이터가 없는 감성·광고비 지표는 표시하지 않습니다.
-            </p>
-          </div>
-          <div className="grid grid-cols-3 gap-2 lg:min-w-[360px]">
-            {kpis.slice(0, 3).map((k) => (
-              <div key={k.label} className="rounded border border-outline-variant/70 bg-surface-container-lowest/80 p-3">
-                <p className="truncate font-label-muted text-[11px] text-on-surface-variant">{k.label}</p>
-                <p className="mt-1 font-metric-md text-metric-md tabular-nums">{k.value}</p>
-              </div>
-            ))}
-          </div>
+      {/* 머리: 날짜 · 기준 수집 */}
+      <header className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="font-body-sm text-body-sm text-on-surface-variant">오늘의 브리핑</p>
+          <h1 className="mt-1 text-[28px] font-bold leading-tight tracking-tight">{dayLabel(b.today)}</h1>
         </div>
-      </Card>
+        <p className="font-body-sm text-body-sm text-on-surface-variant">기준: {baseLine || "수집 기록 없음"}</p>
+      </header>
 
-      {/* KPI 카드 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-card-gap">
-        {kpis.map((k) => (
-          <div
-            key={k.label}
-            className="flex min-h-[140px] flex-col justify-between rounded border border-outline-variant/80 bg-surface-container-lowest p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/50 sm:p-container-padding"
-          >
-            <div className="flex justify-between items-start">
-              <span className="font-label-caps text-label-caps text-on-surface-variant">{k.label}</span>
-              <span className="material-symbols-outlined notranslate rounded bg-primary-container/10 p-1.5 text-primary text-[20px]">{k.icon}</span>
-            </div>
-            <div>
-              <div className="mt-4 flex items-end justify-between gap-2">
-                <h3 className="font-metric-lg text-metric-lg tabular-nums">{k.value}</h3>
-                {k.delta && <KpiDelta dir={k.delta.dir} text={k.delta.text} />}
-              </div>
-              <div className="mt-4 h-1.5 overflow-hidden rounded bg-surface-variant">
-                <div className="h-full rounded bg-primary" style={{ width: `${metricWidth(k.value)}%` }} />
-              </div>
-            </div>
-          </div>
-        ))}
+      {b.stale.length > 0 && (
+        <div className="flex items-start gap-2 rounded-lg bg-warning/10 px-4 py-3 font-body-sm text-body-sm text-warning">
+          <span className="material-symbols-outlined notranslate text-[18px]">sync_problem</span>
+          <p>
+            {b.stale
+              .map((s) =>
+                s.lastDone
+                  ? `${platformName(s.platform)} 수집이 ${md(s.lastDone)} 이후 갱신되지 않았습니다`
+                  : `${platformName(s.platform)} 수집 기록이 없습니다`,
+              )
+              .join(" · ")}
+          </p>
+        </div>
+      )}
+
+      {/* 숫자 4개 */}
+      <div className="grid grid-cols-2 gap-card-gap lg:grid-cols-4">
+        <BriefingStat label="신규 광고" value={b.counts.newAds} tone="primary" />
+        <BriefingStat label="신규 게시물" value={b.counts.newPosts} />
+        <BriefingStat label="꺼진 광고" value={b.counts.stoppedAds} />
+        <BriefingStat label="장기 집행 중 (14일+)" value={b.counts.longRunning} />
       </div>
 
+      {/* 신규 광고 */}
+      <section>
+        <SectionTitle title="신규 광고" hint="이번 수집에서 처음 발견된 광고 · 변형 수와 집행 일수 순" />
+        {b.newAds.length ? (
+          <div className="grid grid-cols-2 gap-3 sm:gap-card-gap xl:grid-cols-3">
+            {b.newAds.map((ad) => (
+              <BriefingAdCard key={ad.id} ad={ad} />
+            ))}
+          </div>
+        ) : (
+          <Empty>기준 수집에서 새로 발견된 광고가 없습니다.</Empty>
+        )}
+      </section>
+
+      {/* 신규 게시물 */}
+      <section>
+        <SectionTitle title="신규 게시물" hint="Instagram · TikTok · X · 직전 수집 이후 · 반응 순" />
+        {b.newPosts.length ? (
+          <div className="grid grid-cols-2 gap-3 sm:gap-card-gap xl:grid-cols-3">
+            {b.newPosts.map((post) => (
+              <BriefingPostCard key={post.id} post={post} />
+            ))}
+          </div>
+        ) : (
+          <Empty>직전 수집 이후 올라온 게시물이 없습니다.</Empty>
+        )}
+      </section>
+
+      {/* 트렌드 · 장기 집행 · 꺼진 광고 */}
+      <div className="grid grid-cols-1 gap-card-gap lg:grid-cols-3">
+        <Card className="p-4 sm:p-5">
+          <h2 className="font-headline-sm text-headline-sm">이번 주 트렌드</h2>
+          <p className="mt-1 font-label-muted text-label-muted text-on-surface-variant">최근 7일 집행 광고 기준</p>
+          <div className="mt-4 space-y-3">
+            {b.trends.formatShare.length ? (
+              b.trends.formatShare.map((f) => (
+                <div key={f.format}>
+                  <div className="flex justify-between font-body-sm text-body-sm">
+                    <span>{FORMAT_LABEL[f.format]}</span>
+                    <span className="tabular-nums text-on-surface-variant">{f.pct}%</span>
+                  </div>
+                  <div className="mt-1 h-1.5 rounded-full bg-surface-container">
+                    <div className="h-1.5 rounded-full bg-primary" style={{ width: `${f.pct}%` }} />
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p className="font-body-sm text-body-sm text-on-surface-variant">집행 광고가 없습니다.</p>
+            )}
+          </div>
+          <p className="mt-5 font-body-sm text-body-sm">
+            할인·한정 문구 <b className="tabular-nums">{b.trends.discount.matched}</b>
+            <span className="text-on-surface-variant"> / {b.trends.discount.total}개 광고</span>
+          </p>
+          {b.trends.hashtags.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {b.trends.hashtags.map((h) => (
+                <Badge key={h.tag}>
+                  {h.tag} <span className="text-outline">{h.count}</span>
+                </Badge>
+              ))}
+            </div>
+          )}
+        </Card>
+
+        <Card className="p-4 sm:p-5">
+          <h2 className="font-headline-sm text-headline-sm">오래 살아남은 광고</h2>
+          <p className="mt-1 font-label-muted text-label-muted text-on-surface-variant">집행 중 · 14일 이상</p>
+          <div className="mt-3 space-y-1">
+            {b.longRunning.length ? (
+              b.longRunning.map((ad) => (
+                <BriefingAdRow key={ad.id} ad={ad} right={<Badge tone="success">{ad.daysActive}일째</Badge>} />
+              ))
+            ) : (
+              <p className="p-2 font-body-sm text-body-sm text-on-surface-variant">해당 광고가 없습니다.</p>
+            )}
+          </div>
+        </Card>
+
+        <Card className="p-4 sm:p-5">
+          <h2 className="font-headline-sm text-headline-sm">꺼진 광고</h2>
+          <p className="mt-1 font-label-muted text-label-muted text-on-surface-variant">이번 수집에서 사라진 광고</p>
+          <div className="mt-3 space-y-1">
+            {b.stoppedAds.length ? (
+              b.stoppedAds.map((ad) => <BriefingAdRow key={ad.id} ad={ad} right={<Badge>{ad.daysActive}일 집행</Badge>} />)
+            ) : (
+              <p className="p-2 font-body-sm text-body-sm text-on-surface-variant">해당 광고가 없습니다.</p>
+            )}
+          </div>
+        </Card>
+      </div>
+
+      {/* 보조: 브랜드 현황 (4단계에서 브랜드 화면으로 이동 예정) */}
+      <h2 className="pt-4 font-headline-sm text-headline-sm text-on-surface-variant">브랜드 현황</h2>
       <div className="grid grid-cols-1 gap-card-gap xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardHeader
@@ -223,168 +304,68 @@ export default function Summary() {
         </Card>
 
         <Card className="p-4 sm:p-container-padding">
-          <div className="mb-4">
-            <span className="font-label-caps text-label-caps text-on-surface-variant">우선 확인</span>
-            <h3 className="mt-1 font-headline-sm text-headline-sm">오늘 볼 변화</h3>
+          <div className="mb-4 flex items-center justify-between">
+            <div>
+              <span className="font-label-caps text-label-caps text-on-surface-variant">크로스 플랫폼</span>
+              <h3 className="mt-1 font-headline-sm text-headline-sm">팔로워 성장</h3>
+            </div>
+            {followerGrowth.deltaPct != null && (
+              <KpiDelta dir={followerGrowth.deltaPct >= 0 ? "up" : "down"} text={`${followerGrowth.deltaPct > 0 ? "+" : ""}${followerGrowth.deltaPct}%`} />
+            )}
           </div>
-          <div className="space-y-3">
-            {alerts.length === 0 && <p className="font-body-sm text-body-sm text-on-surface-variant">현재 우선 확인할 알림이 없습니다.</p>}
-            {alerts.map((alert) => (
-              <Link key={alert.id} to={alert.linkTo} className="flex gap-3 rounded border border-outline-variant/70 bg-surface-container-lowest p-3 transition-colors hover:border-primary/40">
-                <span className={`material-symbols-outlined notranslate text-[20px] ${alert.severity === "high" ? "text-error" : alert.severity === "medium" ? "text-primary" : "text-on-surface-variant"}`}>
-                  {alert.icon}
-                </span>
-                <span className="min-w-0">
-                  <span className="block truncate font-body-sm text-body-sm font-semibold">{alert.title}</span>
-                  <span className="mt-0.5 block line-clamp-2 font-label-muted text-label-muted text-on-surface-variant">{alert.detail}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader title="데이터 품질 상태" />
-        <div className="grid grid-cols-1 divide-y divide-outline-variant md:grid-cols-4 md:divide-x md:divide-y-0">
-          {dataQuality.map((q) => (
-            <div key={q.platform} className="p-4 sm:p-container-padding">
-              <div className="mb-3 flex items-center justify-between">
-                <PlatformChip platform={q.platform} withIcon />
-                <span className={`rounded px-2 py-1 font-label-caps text-[10px] ${
-                  q.status === "fresh"
-                    ? "bg-primary-container text-on-primary-container"
-                    : q.status === "stale"
-                      ? "bg-surface-container text-on-surface-variant"
-                      : "bg-error-container/60 text-error"
-                }`}>
-                  {q.status}
-                </span>
+          <>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded bg-surface-container-low p-3">
+                <p className="font-label-muted text-[11px] text-on-surface-variant">총 팔로워</p>
+                <p className="mt-1 font-metric-md text-metric-md tabular-nums">{totalFollowers ? totalFollowers.toLocaleString() : "—"}</p>
               </div>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">{q.message}</p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <MiniQuality label="계정" value={String(q.accounts)} />
-                <MiniQuality label="최근 수집" value={q.lastRun ?? "—"} />
+              <div className="rounded bg-surface-container-low p-3">
+                <p className="font-label-muted text-[11px] text-on-surface-variant">최대 채널</p>
+                <p className="mt-1 truncate font-body-md text-body-md font-semibold">
+                  {topFollowerPlatform ? topFollowerPlatform.followers.toLocaleString() : "—"}
+                </p>
               </div>
             </div>
-          ))}
-        </div>
-      </Card>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-card-gap">
-        {/* 최근 변경 (타입별 이벤트) */}
-        <Card className="lg:col-span-2 overflow-hidden">
-          <CardHeader title="최근 변경" />
-          <div className="timeline-line relative p-4 sm:p-container-padding">
-            {/* 자식 Link 가 -m-2 라 space-y 대신 gap 사용(v4 space-y 는 자식 마진에 덮인다). gap-12 - 1rem = 항목 간격 2rem */}
-            <div className="flex flex-col gap-12">
-              {recent.length === 0 && <p className="text-on-surface-variant font-body-md text-body-md">아직 데이터가 없습니다.</p>}
-              {recent.map((c) => {
-                const m = CHANGE_META[c.kind];
-                return (
-                  <Link
-                    key={`${c.kind}-${c.id}`}
-                    to={c.linkTo}
-                    className="group relative z-10 -m-2 flex gap-4 rounded-lg p-2 transition-colors hover:bg-surface-dim/30 sm:gap-6"
-                  >
-                    {c.imageUrl ? (
-                      <img
-                        src={c.imageUrl}
-                        alt=""
-                        className="h-[40px] w-[40px] shrink-0 rounded-lg border-2 border-surface object-cover"
-                      />
-                    ) : (
-                      <div className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border-2 border-surface ${m.cls}`}>
-                        <span className="material-symbols-outlined notranslate text-[20px]">{m.icon}</span>
-                      </div>
-                    )}
-                    <div className="flex-1 pb-1">
-                      <p className="font-body-md text-body-md font-semibold line-clamp-1 group-hover:text-primary transition-colors">
-                        {c.brand} · {m.label}
-                      </p>
-                      <div className="flex items-center gap-2 mt-1">
-                        <PlatformChip platform={c.platform} />
-                        <span className="font-label-muted text-label-muted text-on-surface-variant">{c.when}</span>
-                      </div>
-                      {c.text && (
-                        <p className="mt-2 font-body-sm text-body-sm text-on-surface-variant line-clamp-1 italic">"{c.text}"</p>
-                      )}
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </Card>
-
-        {/* 인사이트 패널 */}
-        <div className="grid gap-card-gap lg:auto-rows-min">
-          {/* 팔로워 성장 */}
-          <Card className="p-4 sm:p-container-padding">
-            <div className="mb-4 flex items-center justify-between">
-              <div>
-                <span className="font-label-caps text-label-caps text-on-surface-variant">크로스 플랫폼</span>
-                <h3 className="mt-1 font-headline-sm text-headline-sm">팔로워 성장</h3>
-              </div>
-              {followerGrowth.deltaPct != null && (
-                <KpiDelta dir={followerGrowth.deltaPct >= 0 ? "up" : "down"} text={`${followerGrowth.deltaPct > 0 ? "+" : ""}${followerGrowth.deltaPct}%`} />
-              )}
-            </div>
-            <>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="rounded bg-surface-container-low p-3">
-                  <p className="font-label-muted text-[11px] text-on-surface-variant">총 팔로워</p>
-                  <p className="mt-1 font-metric-md text-metric-md tabular-nums">{totalFollowers ? totalFollowers.toLocaleString() : "—"}</p>
+            {hasFollowerTrend ? (
+              <div className="mt-4">
+                <BarChart data={followerGrowth.series.map((s) => ({ value: s.total }))} height={112} />
+                <div className="mt-2 flex justify-between font-label-muted text-[11px] text-on-surface-variant">
+                  <span>{followerGrowth.series[0]?.date}</span>
+                  <span>{followerGrowth.series.at(-1)?.date}</span>
                 </div>
-                <div className="rounded bg-surface-container-low p-3">
-                  <p className="font-label-muted text-[11px] text-on-surface-variant">최대 채널</p>
-                  <p className="mt-1 truncate font-body-md text-body-md font-semibold">
-                    {topFollowerPlatform ? topFollowerPlatform.followers.toLocaleString() : "—"}
+              </div>
+            ) : (
+              <div className="mt-4 rounded border border-outline-variant/70 bg-surface-container-lowest p-3">
+                <div className="flex items-start gap-2">
+                  <span className="material-symbols-outlined notranslate text-[18px] text-primary">info</span>
+                  <p className="font-body-sm text-body-sm text-on-surface-variant">
+                    현재는 최신 스냅샷 기준입니다. 2일 이상 수집되면 성장률과 추세 차트가 표시됩니다.
                   </p>
                 </div>
               </div>
-              {hasFollowerTrend ? (
-                <div className="mt-4">
-                  <BarChart data={followerGrowth.series.map((s) => ({ value: s.total }))} height={112} />
-                  <div className="mt-2 flex justify-between font-label-muted text-[11px] text-on-surface-variant">
-                    <span>{followerGrowth.series[0]?.date}</span>
-                    <span>{followerGrowth.series.at(-1)?.date}</span>
+            )}
+            <div className="mt-4 space-y-3">
+              {followerPlatforms.map((p) => (
+                <div key={p.platform}>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <PlatformChip platform={p.platform} withIcon />
+                    <span className={`font-body-sm text-body-sm tabular-nums ${p.followers == null ? "text-on-surface-variant" : ""}`}>
+                      {p.followers != null ? p.followers.toLocaleString() : "—"}
+                    </span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded bg-surface-variant">
+                    <div
+                      className={`h-full rounded ${p.followers == null ? "bg-outline-variant" : "bg-primary"}`}
+                      style={{ width: `${totalFollowers > 0 && p.followers != null ? (p.followers / totalFollowers) * 100 : 0}%` }}
+                    />
                   </div>
                 </div>
-              ) : (
-                <div className="mt-4 rounded border border-outline-variant/70 bg-surface-container-lowest p-3">
-                  <div className="flex items-start gap-2">
-                    <span className="material-symbols-outlined notranslate text-[18px] text-primary">info</span>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      현재는 최신 스냅샷 기준입니다. 2일 이상 수집되면 성장률과 추세 차트가 표시됩니다.
-                    </p>
-                  </div>
-                </div>
-              )}
-              <div className="mt-4 space-y-3">
-                {followerPlatforms.map((p) => (
-                  <div key={p.platform}>
-                    <div className="mb-1.5 flex items-center justify-between">
-                      <PlatformChip platform={p.platform} withIcon />
-                      <span className={`font-body-sm text-body-sm tabular-nums ${p.followers == null ? "text-on-surface-variant" : ""}`}>
-                        {p.followers != null ? p.followers.toLocaleString() : "—"}
-                      </span>
-                    </div>
-                    <div className="h-2 overflow-hidden rounded bg-surface-variant">
-                      <div
-                        className={`h-full rounded ${p.followers == null ? "bg-outline-variant" : "bg-primary"}`}
-                        style={{ width: `${totalFollowers > 0 && p.followers != null ? (p.followers / totalFollowers) * 100 : 0}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
-          </Card>
-        </div>
+              ))}
+            </div>
+          </>
+        </Card>
       </div>
 
-      {/* 브랜드 현황 */}
       <Card>
         <CardHeader title="모니터링 브랜드 현황" />
         <div className="overflow-x-auto">
@@ -425,23 +406,26 @@ export default function Summary() {
   );
 }
 
-function metricWidth(value: string) {
-  const n = Number(value.replace(/[^0-9.-]/g, ""));
-  if (!Number.isFinite(n) || n <= 0) return 8;
-  return Math.max(12, Math.min(100, n * 12));
+function SectionTitle({ title, hint }: { title: string; hint: string }) {
+  return (
+    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+      <h2 className="text-[20px] font-bold tracking-tight">{title}</h2>
+      <p className="font-label-muted text-label-muted text-on-surface-variant">{hint}</p>
+    </div>
+  );
 }
+
+function Empty({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="rounded-xl bg-surface p-6 font-body-sm text-body-sm text-on-surface-variant ring-1 ring-outline-variant">
+      {children}
+    </p>
+  );
+}
+
 
 function shortNumber(value: number) {
   if (value >= 1_000_000) return `${Math.round(value / 100_000) / 10}M`;
   if (value >= 1_000) return `${Math.round(value / 100) / 10}K`;
   return value.toLocaleString();
-}
-
-function MiniQuality({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded bg-surface-container-low p-2">
-      <p className="font-label-muted text-[10px] text-on-surface-variant">{label}</p>
-      <p className="mt-1 truncate font-body-sm text-body-sm font-semibold tabular-nums">{value}</p>
-    </div>
-  );
 }
