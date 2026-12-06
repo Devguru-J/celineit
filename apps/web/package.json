@@ -11,7 +11,8 @@
     "cf-typegen": "wrangler types",
     "typecheck": "react-router typegen && tsc",
     "visual": "bash scripts/visual/run.sh",
-    "check:theme": "node scripts/visual/check-theme.mjs"
+    "check:theme": "node scripts/visual/check-theme.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@celine/db": "*",
@@ -38,6 +39,7 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^5.1.2",
     "wrangler": "^4.171.0"
   }
 }

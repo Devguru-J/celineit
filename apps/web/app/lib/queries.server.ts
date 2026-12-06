@@ -14,6 +14,7 @@ import {
 } from "@celine/db";
 import { ACTIVE_PLATFORMS, FOCUS_KEYWORDS, type Platform } from "@celine/shared";
 import { and, desc, eq, gte, ilike, inArray, isNotNull, lt, or, sql } from "drizzle-orm";
+import type { Database } from "@celine/db";
 import { getDb } from "./db.server";
 
 // 일본 시장 대상 제품이므로 "하루" 경계와 날짜·시각 표기는 JST(UTC+9, DST 없음) 기준으로 한다.
@@ -55,8 +56,7 @@ export type FeedItem = {
 };
 
 // owner_id → 첫 미디어 URL 매핑
-async function firstMediaByOwner(ownerType: "ad" | "post", ownerIds: string[]) {
-  const db = getDb();
+export async function firstMediaByOwner(ownerType: "ad" | "post", ownerIds: string[], db: Database = getDb()) {
   if (ownerIds.length === 0) return new Map<string, string>();
   const rows = await db
     .select({ ownerId: mediaAssets.ownerId, url: mediaAssets.originalUrl, stored: mediaAssets.r2Key, kind: mediaAssets.kind })
