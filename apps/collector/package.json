@@ -16,8 +16,7 @@
   "dependencies": {
     "@celine/db": "*",
     "@celine/shared": "*",
-    "kuromoji": "^0.1.2",
-    "zod": "^4.6.7"
+    "kuromoji": "^0.1.2"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20241218.0",
