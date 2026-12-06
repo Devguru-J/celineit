@@ -27,7 +27,7 @@ const BANNERS: { keys: string[]; src: string }[] = [
 ];
 
 const LOGO_PLATE_CLASS =
-  "flex items-center justify-center rounded border border-[#D8C28A]/65 bg-[#F4F4F4] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]";
+  "flex items-center justify-center rounded border border-outline-variant bg-surface";
 
 function normalize(v: string | null | undefined) {
   return (v ?? "")
@@ -63,7 +63,7 @@ export function BrandLogo({
     return createElement(
       "span",
       {
-        className: `${LOGO_PLATE_CLASS} font-headline-sm font-bold text-[#1C1C1C] ${className}`,
+        className: `${LOGO_PLATE_CLASS} font-headline-sm font-bold text-on-surface ${className}`,
       },
       (name ?? slug ?? "B").replace(/[^A-Za-z가-힣ぁ-んァ-ン一-龥]/g, "").charAt(0) || "B",
     );
@@ -97,12 +97,12 @@ export function BrandBanner({
     return createElement(
       "div",
       {
-        className: `surface-grid flex items-center justify-center bg-surface-container-low ${className}`,
+        className: `flex items-center justify-center bg-surface-container-low ${className}`,
       },
       createElement(
         "span",
         {
-          className: "font-label-caps text-label-caps uppercase text-on-surface-variant",
+          className: "font-label-caps text-label-caps text-on-surface-variant",
         },
         name ?? slug ?? "Brand",
       ),
@@ -112,7 +112,7 @@ export function BrandBanner({
   return createElement(
     "div",
     {
-      className: `surface-grid flex items-center justify-center overflow-hidden bg-surface-container-low ${className}`,
+      className: `flex items-center justify-center overflow-hidden bg-surface-container-low ${className}`,
     },
     createElement("img", {
       src,

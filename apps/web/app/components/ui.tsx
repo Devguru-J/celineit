@@ -4,7 +4,7 @@ import { PLATFORM_META, type Platform } from "~/lib/platform";
 export function PlatformChip({ platform, withIcon = false }: { platform: Platform; withIcon?: boolean }) {
   const m = PLATFORM_META[platform];
   return (
-    <span className="inline-flex items-center gap-1.5 rounded border border-outline-variant/80 bg-surface-container-low px-2 py-0.5 font-label-muted text-[10px] font-bold uppercase text-on-surface-variant shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+    <span className="inline-flex items-center gap-1.5 rounded border border-outline-variant/80 bg-surface-container-low px-2 py-0.5 font-label-muted text-[10px] font-semibold text-on-surface-variant">
       {withIcon && <span className={`w-1.5 h-1.5 rounded-full ${m.dot}`} />}
       <span>{m.short}</span>
     </span>
@@ -21,21 +21,10 @@ export function MediaPlaceholder({
   className?: string;
   format?: "image" | "video" | "carousel";
 }) {
-  const gradients = [
-    "from-primary-fixed to-primary-fixed-dim",
-    "from-tertiary-fixed to-tertiary-fixed-dim",
-    "from-secondary-container to-primary-fixed",
-    "from-surface-container-high to-surface-variant",
-    "from-primary-fixed-dim to-secondary-fixed-dim",
-    "from-surface-dim to-surface-container-highest",
-  ];
-  let h = 0;
-  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const g = gradients[h % gradients.length];
   const icon = format === "video" ? "play_circle" : format === "carousel" ? "collections" : "image";
   return (
-    <div className={`surface-grid relative overflow-hidden bg-linear-to-br ${g} ${className}`}>
-      <span className="material-symbols-outlined notranslate absolute inset-0 m-auto h-fit w-fit text-[28px] text-primary/55">
+    <div className={`relative overflow-hidden bg-surface-container-low ${className}`}>
+      <span className="material-symbols-outlined notranslate absolute inset-0 m-auto h-fit w-fit text-[28px] text-outline">
         {icon}
       </span>
     </div>
@@ -70,7 +59,7 @@ export function MediaImage({
         }}
       />
       {format === "video" && (
-        <span className="material-symbols-outlined notranslate absolute top-1.5 right-1.5 text-white drop-shadow-sm text-[20px]">
+        <span className="material-symbols-outlined notranslate absolute top-1.5 right-1.5 text-surface drop-shadow-sm text-[20px]">
           play_circle
         </span>
       )}
@@ -113,7 +102,7 @@ export function MediaVideo({
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <div
-      className={`rounded border border-outline-variant/90 bg-surface shadow-[0_16px_36px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.05)] ${className}`}
+      className={`rounded border border-outline-variant/90 bg-surface shadow-xs ${className}`}
     >
       {children}
     </div>
@@ -124,7 +113,7 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
 export function Panel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <section
-      className={`rounded-xl bg-surface shadow-[0_1px_3px_rgba(0,0,0,0.4),0_12px_32px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.04)] ${className}`}
+      className={`rounded-xl bg-surface ring-1 ring-outline-variant ${className}`}
     >
       {children}
     </section>
@@ -164,7 +153,7 @@ export function CardHeader({ title, action }: { title: string; action?: React.Re
 export function LineChart({
   data,
   height = 200,
-  stroke = "#C8A45D",
+  stroke = "var(--color-primary)",
   fill = true,
 }: {
   data: { value: number }[];
@@ -207,7 +196,7 @@ export function LineChart({
 export function KpiDelta({ dir, text }: { dir: "up" | "down" | "flat"; text: string }) {
   const cfg =
     dir === "up"
-      ? { icon: "trending_up", cls: "text-[#D8C28A] bg-[#D8C28A]/15" }
+      ? { icon: "trending_up", cls: "text-on-primary-container bg-primary-container" }
       : dir === "down"
         ? { icon: "trending_down", cls: "text-error bg-error-container/60" }
         : { icon: "trending_flat", cls: "text-on-surface-variant bg-surface-container" };
@@ -223,7 +212,7 @@ export function KpiDelta({ dir, text }: { dir: "up" | "down" | "flat"; text: str
 export function BarChart({
   data,
   height = 140,
-  color = "#C8A45D",
+  color = "var(--color-primary)",
 }: {
   data: { value: number }[];
   height?: number;

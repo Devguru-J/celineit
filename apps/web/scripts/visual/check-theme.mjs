@@ -59,7 +59,9 @@ if (want("--contrast")) {
 
 // ── 금지 클래스/색 ───────────────────────────────────
 const BANNED_HEX = ["#D8C28A", "#C8A45D", "#1C1C1C", "#17171A", "#141416", "#111113", "#0F0F11", "#1E1C18", "#221A06", "#2C2C2C", "#3A3A3A", "#5F5F5F", "#B8B8B8", "#E7E2DC", "#F4F4F4"];
-const BANNED_RE = [/border-white\//, /divide-white\//, /bg-white\//, /text-white\//, /surface-grid/, /\buppercase\b/, /tracking-widest/];
+const BANNED_RE = [/border-white\//, /divide-white\//, /bg-white\//, /text-white\//, /surface-grid/, /\buppercase\b/, /tracking-widest/,
+  // 다크 테마용 그림자: 진한 검정 그림자, 금색 그림자, 어두운 면 위 흰 inset 하이라이트
+  /rgba\(0,\s*0,\s*0,\s*0?\.[2-9]/, /rgba\(200,\s*164,\s*93/, /rgba\(216,\s*194,\s*138/, /inset_0_1px_0_rgba\(255,\s*255,\s*255/];
 function walk(dir) {
   return readdirSync(dir).flatMap((n) => {
     const p = join(dir, n);

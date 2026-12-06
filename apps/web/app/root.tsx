@@ -100,7 +100,7 @@ export function ErrorBoundary() {
           : "알 수 없는 오류";
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-6 text-on-surface">
-      <div className="w-full max-w-md rounded-xl bg-surface p-8 shadow-[0_1px_3px_rgba(0,0,0,0.4),0_12px_32px_rgba(0,0,0,0.16)]">
+      <div className="w-full max-w-md rounded-xl bg-surface p-8 ring-1 ring-outline-variant">
         <p className="font-label-muted text-label-muted text-primary">Beauty Radar · {status}</p>
         <h1 className="mt-2 font-headline-sm text-headline-sm font-bold">{title}</h1>
         <p className="mt-3 wrap-break-word font-body-sm text-body-sm text-on-surface-variant">{detail}</p>

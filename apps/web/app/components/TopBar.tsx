@@ -28,12 +28,12 @@ export function TopBar({ userEmail }: { userEmail?: string | null }) {
   const q = pathname === "/feed" ? (searchParams.get("q") ?? "") : "";
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-40 flex h-14 items-center justify-between border-b border-[#3A3A3A] bg-background/94 px-4 backdrop-blur-xl lg:left-[248px] lg:h-16 lg:px-container-padding">
+    <header className="fixed left-0 right-0 top-0 z-40 flex h-14 items-center justify-between border-b border-outline-variant bg-background/94 px-4 backdrop-blur-xl lg:left-[248px] lg:h-16 lg:px-container-padding">
       <div className="flex min-w-0 items-center gap-3 lg:gap-4">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-black text-[#C8A45D] shadow-[0_8px_18px_rgba(0,0,0,0.18)] lg:hidden">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-container text-on-primary-container lg:hidden">
           <span className="material-symbols-outlined notranslate text-[20px]">insights</span>
         </div>
-        <h2 className="truncate font-headline-sm text-headline-sm font-bold text-white">{title}</h2>
+        <h2 className="truncate font-headline-sm text-headline-sm font-bold text-on-surface">{title}</h2>
       </div>
       <div className="flex items-center gap-2 sm:gap-4 lg:gap-6">
         {/* 검색: 피드의 텍스트 필터(q)로 연결 — 브랜드명·캡션·광고 문구를 찾는다. */}
@@ -46,7 +46,7 @@ export function TopBar({ userEmail }: { userEmail?: string | null }) {
             name="q"
             defaultValue={q}
             aria-label="피드 검색"
-            className="w-full rounded border border-[#3A3A3A] bg-surface py-1.5 pl-10 pr-4 text-body-sm text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all placeholder:text-outline focus:border-[#C8A45D] focus:outline-hidden focus:ring-1 focus:ring-[#C8A45D]"
+            className="w-full rounded-lg border border-outline-variant bg-surface py-1.5 pl-10 pr-4 text-body-sm text-on-surface transition-all placeholder:text-outline focus:border-primary focus:outline-hidden focus:ring-1 focus:ring-primary"
             placeholder="브랜드, 캡션, 광고 문구 검색…"
             type="search"
           />

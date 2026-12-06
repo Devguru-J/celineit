@@ -102,8 +102,8 @@ export function VerticalGrid({
             <div className="absolute inset-0 bg-linear-to-t from-black/85 via-transparent to-transparent" />
             <RankBadge rank={i + 1} round />
             <div className="absolute inset-x-3 bottom-3">
-              <p className="mb-1 line-clamp-1 text-[12px] font-bold text-white">{r.title}</p>
-              <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] font-medium text-white/85">
+              <p className="mb-1 line-clamp-1 text-[12px] font-bold text-surface">{r.title}</p>
+              <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] font-medium text-surface/85">
                 <span className={sort === "views" ? "text-primary" : ""}>👁️ {fmt2(r.views)}</span>
                 <span className={sort === "likes" ? "text-primary" : ""}>❤️ {fmt2(r.likes)}</span>
                 <span className={sort === "comments" ? "text-primary" : ""}>💬 {fmt2(r.comments)}</span>

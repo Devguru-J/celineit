@@ -17,18 +17,15 @@ export const NAV_ITEMS: NavItem[] = [
 export function Sidebar({ userEmail, isAdmin = true }: { userEmail?: string | null; isAdmin?: boolean }) {
   const items = NAV_ITEMS.filter((i) => !i.admin || isAdmin);
   return (
-    <aside className="fixed left-0 top-0 z-50 hidden h-full w-[248px] flex-col border-r border-[#2C2C2C] bg-[#1C1C1C] px-stack-sm py-container-padding shadow-[8px_0_32px_rgba(0,0,0,0.16)] lg:flex">
+    <aside className="fixed left-0 top-0 z-50 hidden h-full w-[248px] flex-col border-r border-outline-variant bg-surface px-stack-sm py-container-padding lg:flex">
       {/* Brand header */}
       <div className="mb-8 flex items-center gap-3 px-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded border border-[#D8C28A]/50 bg-black text-[#C8A45D] shadow-[0_10px_20px_rgba(0,0,0,0.24)]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-container text-on-primary-container">
           <span className="material-symbols-outlined notranslate text-[20px]">insights</span>
         </div>
-        <div>
-          <h1 className="font-headline-sm text-headline-sm font-bold text-white">Beauty Radar</h1>
-          <p className="font-body-md text-[10px] uppercase tracking-widest text-[#D8C28A]/75">
-            Intelligence Platform
-          </p>
-        </div>
+        <h1 className="font-display text-[20px] font-semibold leading-none tracking-tight text-on-surface">
+          <span className="text-primary">Beauty</span> Radar
+        </h1>
       </div>
 
       {/* Navigation */}
@@ -40,10 +37,10 @@ export function Sidebar({ userEmail, isAdmin = true }: { userEmail?: string | nu
             end={item.end}
             className={({ isActive }) =>
               [
-                "flex items-center gap-3 px-4 py-2.5 rounded transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D8C28A]/70 active:scale-[0.98]",
+                "flex items-center gap-3 px-4 py-2.5 rounded transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98]",
                 isActive
-                  ? "bg-[#C8A45D] font-semibold text-black shadow-[inset_3px_0_0_rgba(255,255,255,0.44)]"
-                  : "text-[#F4F4F4] hover:bg-white/10 hover:text-white",
+                  ? "bg-primary-container font-semibold text-on-primary-container"
+                  : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface",
               ].join(" ")
             }
           >
@@ -54,22 +51,22 @@ export function Sidebar({ userEmail, isAdmin = true }: { userEmail?: string | nu
       </nav>
 
       {/* Profile + 로그아웃 */}
-      <div className="mt-auto border-t border-white/10 px-2 pt-4">
+      <div className="mt-auto border-t border-outline-variant px-2 pt-4">
         <a
           href="/logout"
           title="로그아웃"
-          className="flex cursor-pointer items-center gap-3 rounded border border-white/10 bg-black/28 p-2 transition-colors hover:bg-black/44"
+          className="flex cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors hover:bg-surface-container-low"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded bg-[#D8C28A] text-body-sm font-semibold uppercase text-black">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-container text-body-sm font-semibold text-on-surface">
             {userEmail ? userEmail.slice(0, 2) : "BR"}
           </div>
           <div className="flex-1 overflow-hidden">
-            <p className="font-body-md text-body-md font-semibold truncate text-white" title={userEmail ?? undefined}>
+            <p className="font-body-md text-body-md font-semibold truncate text-on-surface" title={userEmail ?? undefined}>
               {userEmail ?? "Beauty Radar"}
             </p>
-            <p className="font-label-muted text-label-muted text-[#B8B8B8] truncate">로그아웃</p>
+            <p className="font-label-muted text-label-muted text-on-surface-variant truncate">로그아웃</p>
           </div>
-          <span className="material-symbols-outlined notranslate text-[20px] text-[#B8B8B8]">logout</span>
+          <span className="material-symbols-outlined notranslate text-[20px] text-on-surface-variant">logout</span>
         </a>
       </div>
     </aside>
@@ -80,7 +77,7 @@ export function MobileNav() {
   const items = NAV_ITEMS.slice(0, 5);
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-[#2C2C2C] bg-[#1C1C1C]/96 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.18)] backdrop-blur-sm lg:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-outline-variant bg-surface/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur-sm lg:hidden">
       <div className="grid grid-cols-5 gap-1">
         {items.map((item) => (
           <NavLink
@@ -89,10 +86,10 @@ export function MobileNav() {
             end={item.end}
             className={({ isActive }) =>
               [
-                "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded px-1 text-[10px] font-semibold transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D8C28A]/70 active:scale-[0.98]",
+                "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded px-1 text-[10px] font-semibold transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98]",
                 isActive
-                  ? "bg-[#C8A45D] text-black"
-                  : "text-[#F4F4F4] hover:bg-white/10 hover:text-white",
+                  ? "bg-primary-container text-on-primary-container"
+                  : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface",
               ].join(" ")
             }
           >

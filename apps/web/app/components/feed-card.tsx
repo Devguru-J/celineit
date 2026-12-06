@@ -8,12 +8,12 @@ function OverlayBadges({ item: i }: { item: FeedItem }) {
   const m = PLATFORM_META[i.platform];
   return (
     <div className="absolute left-3 top-3 z-10 flex gap-2">
-      <span className="flex items-center gap-1 rounded-full bg-[#F4F4F4]/90 px-2 py-0.5 font-label-muted text-[10px] font-bold text-black backdrop-blur-xs">
+      <span className="flex items-center gap-1 rounded-full bg-surface/90 px-2 py-0.5 font-label-muted text-[10px] font-bold text-on-surface backdrop-blur-xs">
         <span className={`h-1.5 w-1.5 rounded-full ${m.dot}`} />
         {m.short}
       </span>
       <span
-        className={`rounded-full px-2 py-0.5 font-label-muted text-[10px] font-bold text-white backdrop-blur-xs ${
+        className={`rounded-full px-2 py-0.5 font-label-muted text-[10px] font-bold text-on-primary backdrop-blur-xs ${
           i.kind === "ad" ? "bg-primary/90" : "bg-secondary/90"
         }`}
       >
@@ -43,7 +43,7 @@ export function FeedItemCard({ item: i }: { item: FeedItem }) {
             <MediaImage src={i.imageUrl} seed={i.id + (i.text ?? "")} format={null} className={`w-full ${aspectClass(i.format)}`} />
             <OverlayBadges item={i} />
             {isVideo && (
-              <span className="material-symbols-outlined notranslate pointer-events-none absolute inset-0 m-auto h-fit w-fit text-[48px] text-white drop-shadow-md">
+              <span className="material-symbols-outlined notranslate pointer-events-none absolute inset-0 m-auto h-fit w-fit text-[48px] text-surface drop-shadow-md">
                 play_circle
               </span>
             )}
