@@ -6,7 +6,7 @@ import { fmt, PLATFORM_META, type Platform } from "~/lib/platform";
 import { getTrends } from "~/lib/queries.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 트렌드" }];
+  return [{ title: "Beauty Radar · 트렌드" }];
 }
 
 export async function loader({ request }: { request: Request }) {

@@ -13,7 +13,7 @@ import {
 } from "~/lib/queries.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 요약" }];
+  return [{ title: "Beauty Radar · 요약" }];
 }
 
 export async function loader() {

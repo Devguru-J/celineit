@@ -4,7 +4,7 @@ import { Form, redirect, useActionData, useNavigation, useSearchParams } from "r
 import { sessionCookies, signInWithPassword } from "~/lib/auth.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 로그인" }];
+  return [{ title: "Beauty Radar · 로그인" }];
 }
 
 // open redirect 방지: 사이트 내부 경로만 허용.
@@ -69,7 +69,7 @@ export default function Login() {
         <div className="absolute left-10 top-8 flex items-center gap-3">
           <LogoMark />
           <span className="font-semibold tracking-tight">
-            <span style={{ color: GOLD }}>Celine</span> Intelligence
+            <span style={{ color: GOLD }}>Beauty</span> Radar
           </span>
           <span className="border-l border-white/20 pl-3 text-[11px] font-medium tracking-[0.2em] text-white/50">
             K-BEAUTY MONITOR
@@ -82,7 +82,7 @@ export default function Login() {
             <span className="h-[3px] w-8" style={{ background: GOLD }} />
             <span className="h-[3px] w-3 bg-white/30" />
             <span className="text-[12px] font-semibold tracking-wide text-white/70">
-              Celine Intelligence · Japan Market
+              Beauty Radar · Japan Market
             </span>
           </div>
           <h1 className="text-[40px] font-bold leading-tight tracking-tight">
@@ -111,7 +111,7 @@ export default function Login() {
           <div className="flex items-center gap-3">
             <LogoMark />
             <span className="text-[17px] font-semibold tracking-tight">
-              <span style={{ color: GOLD }}>Celine</span> Intelligence
+              <span style={{ color: GOLD }}>Beauty</span> Radar
             </span>
           </div>
           <div className="mt-4 flex items-center gap-1.5">

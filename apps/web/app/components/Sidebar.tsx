@@ -24,7 +24,7 @@ export function Sidebar({ userEmail, isAdmin = true }: { userEmail?: string | nu
           <span className="material-symbols-outlined notranslate text-[20px]">insights</span>
         </div>
         <div>
-          <h1 className="font-headline-sm text-headline-sm font-bold text-white">Celine</h1>
+          <h1 className="font-headline-sm text-headline-sm font-bold text-white">Beauty Radar</h1>
           <p className="font-body-md text-[10px] uppercase tracking-widest text-[#D8C28A]/75">
             Intelligence Platform
           </p>
@@ -61,11 +61,11 @@ export function Sidebar({ userEmail, isAdmin = true }: { userEmail?: string | nu
           className="flex cursor-pointer items-center gap-3 rounded border border-white/10 bg-black/28 p-2 transition-colors hover:bg-black/44"
         >
           <div className="flex h-8 w-8 items-center justify-center rounded bg-[#D8C28A] text-body-sm font-semibold uppercase text-black">
-            {userEmail ? userEmail.slice(0, 2) : "CI"}
+            {userEmail ? userEmail.slice(0, 2) : "BR"}
           </div>
           <div className="flex-1 overflow-hidden">
             <p className="font-body-md text-body-md font-semibold truncate text-white" title={userEmail ?? undefined}>
-              {userEmail ?? "Celine Intelligence"}
+              {userEmail ?? "Beauty Radar"}
             </p>
             <p className="font-label-muted text-label-muted text-[#B8B8B8] truncate">로그아웃</p>
           </div>

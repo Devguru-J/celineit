@@ -17,7 +17,7 @@ function titleFor(pathname: string): string {
   if (pathname.startsWith("/brands/")) return "브랜드 상세";
   if (pathname.startsWith("/item/ad/")) return "광고 상세";
   if (pathname.startsWith("/item/post/")) return "게시물 상세";
-  return "Celine";
+  return "Beauty Radar";
 }
 
 export function TopBar({ userEmail }: { userEmail?: string | null }) {

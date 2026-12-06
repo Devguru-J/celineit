@@ -3,7 +3,7 @@ import { Card, CardHeader, MediaImage, PlatformChip } from "~/components/ui";
 import { getWinningAds } from "~/lib/queries.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 위닝 광고" }];
+  return [{ title: "Beauty Radar · 위닝 광고" }];
 }
 
 export async function loader() {

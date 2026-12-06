@@ -4,7 +4,7 @@ import { PLATFORM_META } from "~/lib/platform";
 import { getCalendar } from "~/lib/queries.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 캘린더" }];
+  return [{ title: "Beauty Radar · 캘린더" }];
 }
 
 export async function loader() {

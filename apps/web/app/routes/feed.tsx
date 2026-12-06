@@ -5,7 +5,7 @@ import { PLATFORM_META, type Platform } from "~/lib/platform";
 import { getBrandOptions, getFeed } from "~/lib/queries.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 통합 피드" }];
+  return [{ title: "Beauty Radar · 통합 피드" }];
 }
 
 const PAGE_SIZE = 120;

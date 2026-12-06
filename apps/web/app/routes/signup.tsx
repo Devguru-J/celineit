@@ -4,7 +4,7 @@ import { Form, Link, redirect, useActionData, useNavigation } from "react-router
 import { sessionCookies, signUpWithCode, signupRateLimited } from "~/lib/auth.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 회원가입" }];
+  return [{ title: "Beauty Radar · 회원가입" }];
 }
 
 export async function action({ request }: { request: Request }) {
@@ -47,7 +47,7 @@ export default function Signup() {
             </svg>
           </span>
           <span className="text-[17px] font-semibold tracking-tight">
-            <span style={{ color: GOLD }}>Celine</span> Intelligence
+            <span style={{ color: GOLD }}>Beauty</span> Radar
           </span>
         </div>
         <div className="mt-4 flex items-center gap-1.5">

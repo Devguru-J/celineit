@@ -4,7 +4,7 @@ import { fmt } from "~/lib/platform";
 import { getItemDetail, getSimilarPosts } from "~/lib/queries.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 상세" }];
+  return [{ title: "Beauty Radar · 상세" }];
 }
 
 export async function loader({ params }: { params: { kind: string; id: string } }) {

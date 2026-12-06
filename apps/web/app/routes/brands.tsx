@@ -6,7 +6,7 @@ import type { Platform } from "~/lib/platform";
 import { getBrandsOverview } from "~/lib/queries.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 브랜드" }];
+  return [{ title: "Beauty Radar · 브랜드" }];
 }
 
 export async function loader() {

@@ -8,7 +8,7 @@ import { getCollectableAccounts, getRuns, getRunStats } from "~/lib/queries.serv
 import type { Platform } from "~/lib/platform";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 수집 실행 현황" }];
+  return [{ title: "Beauty Radar · 수집 실행 현황" }];
 }
 
 export async function loader({ request }: { request: Request }) {

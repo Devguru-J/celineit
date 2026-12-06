@@ -5,7 +5,7 @@ import { Panel } from "~/components/ui";
 import { createUser, deleteUser, listUsers, requireAdmin, updateUserPassword } from "~/lib/auth.server";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 계정 관리" }];
+  return [{ title: "Beauty Radar · 계정 관리" }];
 }
 
 export async function loader({ request }: { request: Request }) {

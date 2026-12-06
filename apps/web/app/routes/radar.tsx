@@ -20,7 +20,7 @@ import type {
 } from "~/lib/radar/types";
 
 export function meta() {
-  return [{ title: "Celine Intelligence · 트렌드 뷰어" }];
+  return [{ title: "Beauty Radar · 트렌드 뷰어" }];
 }
 
 export function loader() {
