@@ -10,7 +10,8 @@
     "preview": "npm run build && wrangler dev",
     "cf-typegen": "wrangler types",
     "typecheck": "react-router typegen && tsc",
-    "visual": "bash scripts/visual/run.sh"
+    "visual": "bash scripts/visual/run.sh",
+    "check:theme": "node scripts/visual/check-theme.mjs"
   },
   "dependencies": {
     "@celine/db": "*",

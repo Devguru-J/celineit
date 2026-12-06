@@ -3,56 +3,56 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-tertiary-fixed: #2a2a2a;
-  --color-inverse-surface: #f4f4f4;
-  --color-background: #111111;
-  --color-surface-container-high: #2a2a2a;
+  --color-tertiary-fixed: #efeae3;
+  --color-inverse-surface: #1d1b19;
+  --color-background: #faf8f5;
+  --color-surface-container-high: #e9e3da;
   --color-on-secondary: #ffffff;
-  --color-on-secondary-fixed-variant: #f4f4f4;
+  --color-on-secondary-fixed-variant: #1d1b19;
   --color-on-tertiary: #ffffff;
-  --color-surface-container-low: #1c1c1c;
-  --color-surface-container-lowest: #161616;
-  --color-error-container: #3a1414;
-  --color-on-tertiary-fixed-variant: #f4f4f4;
-  --color-inverse-primary: #d8c28a;
-  --color-on-surface: #ffffff;
-  --color-outline: #8a8a8a;
-  --color-on-primary-container: #000000;
-  --color-surface-dim: #0d0d0d;
-  --color-primary-fixed: #d8c28a;
-  --color-secondary: #d8c28a;
-  --color-on-tertiary-fixed: #f4f4f4;
-  --color-primary: #c8a45d;
-  --color-tertiary: #ffffff;
-  --color-secondary-fixed-dim: #b8b8b8;
-  --color-inverse-on-surface: #1c1c1c;
-  --color-on-error-container: #ffdad6;
-  --color-on-background: #ffffff;
-  --color-primary-fixed-dim: #c8a45d;
-  --color-on-surface-variant: #b8b8b8;
-  --color-on-primary-fixed-variant: #000000;
-  --color-surface-bright: #242424;
-  --color-surface-container: #242424;
-  --color-secondary-container: #242424;
-  --color-surface-variant: #333333;
-  --color-tertiary-fixed-dim: #c8a45d;
-  --color-surface-tint: #c8a45d;
-  --color-surface-container-highest: #3a3a3a;
-  --color-error: #ffb4ab;
-  --color-secondary-fixed: #333333;
-  --color-on-primary-fixed: #000000;
-  --color-tertiary-container: #2a2a2a;
+  --color-surface-container-low: #f3efe9;
+  --color-surface-container-lowest: #f6f3ee;
+  --color-error-container: #fbe9e7;
+  --color-on-tertiary-fixed-variant: #1d1b19;
+  --color-inverse-primary: #f6e3e5;
+  --color-on-surface: #1d1b19;
+  --color-outline: #766f67;
+  --color-on-primary-container: #8e3445;
+  --color-surface-dim: #f1ede7;
+  --color-primary-fixed: #9e3b4c;
+  --color-secondary: #9e3b4c;
+  --color-on-tertiary-fixed: #1d1b19;
+  --color-primary: #b4495a;
+  --color-tertiary: #1d1b19;
+  --color-secondary-fixed-dim: #625b53;
+  --color-inverse-on-surface: #faf8f5;
+  --color-on-error-container: #8c1d18;
+  --color-on-background: #1d1b19;
+  --color-primary-fixed-dim: #b4495a;
+  --color-on-surface-variant: #625b53;
+  --color-on-primary-fixed-variant: #8e3445;
+  --color-surface-bright: #ffffff;
+  --color-surface-container: #efeae3;
+  --color-secondary-container: #efeae3;
+  --color-surface-variant: #efeae3;
+  --color-tertiary-fixed-dim: #b4495a;
+  --color-surface-tint: #b4495a;
+  --color-surface-container-highest: #e2dbd0;
+  --color-error: #b3261e;
+  --color-secondary-fixed: #9e3b4c;
+  --color-on-primary-fixed: #8e3445;
+  --color-tertiary-container: #efeae3;
   --color-on-error: #ffffff;
-  --color-on-secondary-fixed: #f4f4f4;
-  --color-surface: #181818;
-  --color-outline-variant: #3a3a3a;
-  --color-success: #6fbf9b;
-  --color-warning: #e5b567;
-  --color-danger: #e08f8f;
-  --color-on-tertiary-container: #f4f4f4;
-  --color-on-secondary-container: #f4f4f4;
-  --color-primary-container: #d8c28a;
-  --color-on-primary: #000000;
+  --color-on-secondary-fixed: #1d1b19;
+  --color-surface: #ffffff;
+  --color-outline-variant: #ece7e0;
+  --color-success: #2f6b47;
+  --color-warning: #8a5a12;
+  --color-danger: #b3261e;
+  --color-on-tertiary-container: #1d1b19;
+  --color-on-secondary-container: #1d1b19;
+  --color-primary-container: #f6e3e5;
+  --color-on-primary: #ffffff;
 
   --radius: 0.125rem;
   --radius-lg: 0.25rem;
@@ -66,6 +66,7 @@
   --spacing-container-padding: 24px;
   --spacing-table-cell-py: 10px;
 
+  --font-display: Georgia, "Times New Roman", serif;
   --font-headline-sm: Pretendard Variable, Pretendard, sans-serif;
   --font-metric-lg: Pretendard Variable, Pretendard, sans-serif;
   --font-label-caps: Pretendard Variable, Pretendard, sans-serif;
@@ -83,7 +84,7 @@
   --text-metric-lg--font-weight: 600;
   --text-label-caps: 11px;
   --text-label-caps--line-height: 16px;
-  --text-label-caps--letter-spacing: 0.05em;
+  --text-label-caps--letter-spacing: 0;
   --text-label-caps--font-weight: 600;
   --text-body-sm: 13px;
   --text-body-sm--line-height: 18px;
@@ -114,7 +115,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-outline-variant);
   }
 }
 
@@ -125,20 +126,10 @@ body {
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
   font-variant-numeric: tabular-nums;
-  background: #111111;
+  background: var(--color-background);
+  color: var(--color-on-surface);
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 12% 0%, rgba(216, 194, 138, 0.14), transparent 30rem),
-    radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.05), transparent 28rem),
-    linear-gradient(180deg, rgba(28, 28, 28, 0.92), rgba(17, 17, 17, 0.98));
-}
 
 /* Material Symbols 셀프호스팅 (사용 아이콘만 서브셋, ~57KB).
    - 구글 CDN CSS 를 쓰면 CSS 도착 전까지 리거처 텍스트("dashboard" 등)가 그대로 보인다.
@@ -176,13 +167,6 @@ body::before {
   font-variant-numeric: tabular-nums;
 }
 
-.surface-grid {
-  background-color: #181818;
-  background-image:
-    linear-gradient(rgba(216, 194, 138, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(216, 194, 138, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
 
 ::-webkit-scrollbar {
   width: 6px;
@@ -192,11 +176,11 @@ body::before {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3a3a3a;
+  background: var(--color-outline-variant);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c8a45d;
+  background: var(--color-outline);
 }
 
 /* Timeline connector used on the Summary page */
@@ -207,107 +191,12 @@ body::before {
   top: 0;
   bottom: 0;
   width: 1px;
-  background: #3a3a3a;
+  background: var(--color-outline-variant);
   z-index: 0;
-}
-
-/* Dark L'Oreal palette guardrails.
-   These intentionally mirror Tailwind semantic tokens so dev-server cache or
-   route-specific critical CSS cannot leave dark text on dark surfaces. */
-.bg-background {
-  background-color: #111111;
-}
-
-.bg-surface,
-.bg-surface-bright {
-  background-color: #181818;
-}
-
-.bg-surface-container-low,
-[class~="bg-surface-container-low/92"] {
-  background-color: #1c1c1c;
-}
-
-.bg-surface-container,
-.bg-secondary-container {
-  background-color: #242424;
-}
-
-.bg-surface-container-high {
-  background-color: #2a2a2a;
-}
-
-.bg-surface-container-highest,
-.bg-surface-variant {
-  background-color: #333333;
-}
-
-.bg-surface-container-lowest,
-[class~="bg-surface-container-lowest/70"],
-[class~="bg-surface-container-lowest/80"],
-[class~="bg-surface-container-lowest/95"] {
-  background-color: #161616;
-}
-
-.bg-surface-dim,
-[class~="hover:bg-surface-dim/30"]:hover {
-  background-color: #0d0d0d;
-}
-
-.bg-primary {
-  background-color: #c8a45d;
-}
-
-.bg-primary-container,
-[class~="bg-primary-container/5"],
-[class~="bg-primary-container/10"],
-[class~="bg-primary-container/15"],
-[class~="bg-primary-container/20"] {
-  background-color: rgba(216, 194, 138, 0.15);
-}
-
-.text-on-surface,
-.text-on-background {
-  color: #ffffff;
-}
-
-.text-on-surface-variant,
-.text-outline {
-  color: #b8b8b8;
-}
-
-.text-outline-variant {
-  color: #8a8a8a;
-}
-
-.text-primary {
-  color: #c8a45d;
-}
-
-.text-on-primary {
-  color: #000000;
-}
-
-.border-outline-variant,
-[class~="border-outline-variant/70"],
-[class~="border-outline-variant/80"],
-[class~="border-outline-variant/90"] {
-  border-color: #3a3a3a;
-}
-
-.border-outline {
-  border-color: #8a8a8a;
-}
-
-.border-primary,
-[class~="border-primary/40"],
-[class~="border-primary/50"],
-[class~="border-primary/70"] {
-  border-color: #c8a45d;
 }
 
 input,
 select,
 textarea {
-  color: #ffffff;
+  color: var(--color-on-surface);
 }
