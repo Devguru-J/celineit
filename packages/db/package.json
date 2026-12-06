@@ -20,7 +20,7 @@
     "postgres": "^3.4.5"
   },
   "devDependencies": {
-    "@electric-sql/pglite": "^0.2.17",
+    "@electric-sql/pglite": "^0.6.1",
     "@types/node": "^22.0.0",
     "drizzle-kit": "^0.31.11"
   }
