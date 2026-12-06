@@ -76,6 +76,8 @@ if (want("--classes")) {
       for (const hex of BANNED_HEX) if (line.toUpperCase().includes(hex)) failures.push(`classes: ${at} 금지색 ${hex}`);
       for (const re of BANNED_RE) if (re.test(line)) failures.push(`classes: ${at} 금지 패턴 ${re.source}`);
       // text-white 단독 금지 — 같은 줄(className)에 미디어 오버레이 bg-black/ 가 있을 때만 허용
+      // 들여쓰기 손상 감지: 공백 1칸(홀수)으로 시작하는 줄 — 프로젝트는 2칸 단위 들여쓰기
+      if (/^ (?! )/.test(line) || /^(  )* (?! )\S/.test(line)) failures.push(`format: ${at} 들여쓰기 홀수 칸`);
       if (/\btext-white\b(?!\/)/.test(line) && !/bg-black\//.test(line)) failures.push(`classes: ${at} text-white (오버레이 아님)`);
     });
   }

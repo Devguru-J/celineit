@@ -11,17 +11,19 @@ PGPORT=5543
 WPORT=8798
 
 if [[ "${1:-}" == "compare" ]]; then
-  A="$OUT/$2"; B="$OUT/$3"; D="$OUT/diff-$2-$3"; mkdir -p "$D"
+  # 높이 차이가 TOL(px, 기본 0)을 넘거나 한쪽에만 있는 페이지가 있으면 exit 1.
+  A="$OUT/$2"; B="$OUT/$3"; D="$OUT/diff-$2-$3"; TOL="${TOL:-0}"; FAIL=0; mkdir -p "$D"
   for vp in desktop mobile; do
-    for f in "$A/$vp"/*.png; do
-      n=$(basename "$f" .png)
-      [[ -f "$B/$vp/$n.png" ]] || { echo "$vp/$n: missing in $3"; continue; }
-      ha=$(magick identify -format "%h" "$f"); hb=$(magick identify -format "%h" "$B/$vp/$n.png")
-      px=$(magick compare -metric AE -fuzz 2% "$f" "$B/$vp/$n.png" "$D/${vp}_$n.png" 2>&1 >/dev/null | cut -d' ' -f1 || true)
-      echo "$vp/$n h:$ha→$hb diffpx=$px"
+    for n in $( (ls "$A/$vp" "$B/$vp" 2>/dev/null) | grep '\.png$' | sed 's/\.png$//' | sort -u); do
+      fa="$A/$vp/$n.png"; fb="$B/$vp/$n.png"
+      if [[ ! -f "$fa" || ! -f "$fb" ]]; then echo "$vp/$n: MISSING in $([[ -f "$fa" ]] && echo "$3" || echo "$2")"; FAIL=1; continue; fi
+      ha=$(magick identify -format "%h" "$fa"); hb=$(magick identify -format "%h" "$fb")
+      px=$(magick compare -metric AE -fuzz 2% "$fa" "$fb" "$D/${vp}_$n.png" 2>&1 >/dev/null | cut -d' ' -f1 || true)
+      d=$(( ha > hb ? ha - hb : hb - ha )); mark=""; (( d > TOL )) && { mark=" HEIGHT-MISMATCH"; FAIL=1; }
+      echo "$vp/$n h:$ha→$hb diffpx=$px$mark"
     done
   done
-  exit 0
+  exit $FAIL
 fi
 
 LABEL="${1:?label required}"

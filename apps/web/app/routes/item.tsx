@@ -123,7 +123,7 @@ export default function ItemDetail() {
                     <span
                       key={k.keyword}
                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-label-muted text-[11px] font-medium ${
- k.count > 0 ? "bg-primary-container/15 text-primary" : "bg-surface-variant text-on-surface-variant"
+                        k.count > 0 ? "bg-primary-container/15 text-primary" : "bg-surface-variant text-on-surface-variant"
                       }`}
                     >
                       {k.keyword}

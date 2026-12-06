@@ -62,8 +62,8 @@ export default function Trends() {
                 key={a.slug}
                 to={`/trends?brand=${encodeURIComponent(a.slug)}&platform=all`}
                 className={`flex min-h-10 shrink-0 items-center gap-2 rounded border px-2.5 py-1.5 font-label-muted text-[11px] transition-colors ${
- a.brand === account.brand
- ? "border-primary/40 bg-primary-container/10 text-primary"
+                  a.brand === account.brand
+                    ? "border-primary/40 bg-primary-container/10 text-primary"
                     : "border-outline-variant/70 bg-surface-container-lowest/70 text-on-surface-variant hover:border-primary/40"
                 }`}
               >
@@ -77,7 +77,7 @@ export default function Trends() {
           <Link
             to={`/trends?brand=${encodeURIComponent(account.slug)}&platform=all`}
             className={`flex min-h-10 shrink-0 items-center gap-2 rounded border px-3 py-2 font-body-sm text-body-sm transition-colors ${
- account.platform === "all"
+              account.platform === "all"
                 ? "border-primary/40 bg-primary-container/10 text-primary"
                 : "border-outline-variant/70 bg-surface-container-low text-on-surface-variant hover:border-primary/40"
             }`}
@@ -90,8 +90,8 @@ export default function Trends() {
               key={`${p.platform}-${p.handle}`}
               to={`/trends?brand=${encodeURIComponent(account.slug)}&platform=${p.platform}`}
               className={`flex min-h-10 shrink-0 items-center gap-2 rounded border px-3 py-2 font-body-sm text-body-sm transition-colors ${
- account.platform === p.platform
- ? "border-primary/40 bg-primary-container/10 text-primary"
+                account.platform === p.platform
+                  ? "border-primary/40 bg-primary-container/10 text-primary"
                   : "border-outline-variant/70 bg-surface-container-low text-on-surface-variant hover:border-primary/40"
               }`}
             >
@@ -197,7 +197,7 @@ export default function Trends() {
                   key={r}
                   onClick={() => setRange(r as 7 | 30 | 90)}
                   className={`min-h-8 rounded px-2.5 font-label-muted text-[11px] transition-colors active:scale-[0.98] ${
- range === r ? "bg-primary text-on-primary" : "text-on-surface-variant hover:bg-surface-container-high"
+                    range === r ? "bg-primary text-on-primary" : "text-on-surface-variant hover:bg-surface-container-high"
                   }`}
                 >
                   {r}D

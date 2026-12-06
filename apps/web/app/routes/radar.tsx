@@ -273,8 +273,8 @@ export default function Radar({ loaderData }: { loaderData: { categories: string
                 key={c}
                 onClick={() => onCategory(c)}
                 className={`rounded-full border px-4 py-1.5 font-body-sm text-body-sm transition-colors ${
- !search && category === c
- ? "border-primary bg-primary text-on-primary"
+                  !search && category === c
+                    ? "border-primary bg-primary text-on-primary"
                     : "border-outline-variant bg-transparent text-on-surface-variant hover:border-primary-container"
                 }`}
               >
@@ -290,8 +290,8 @@ export default function Radar({ loaderData }: { loaderData: { categories: string
                   key={p.key}
                   onClick={() => setPeriod(p.key)}
                   className={`rounded-xs px-3 py-1 font-body-sm text-body-sm transition-colors ${
- period === p.key
- ? "bg-surface-container-high text-on-surface"
+                    period === p.key
+                      ? "bg-surface-container-high text-on-surface"
                       : "text-on-surface-variant hover:text-on-surface"
                   }`}
                 >

@@ -45,8 +45,8 @@ export default function Calendar() {
                     <div
                       key={c.key}
                       className={`min-h-[68px] rounded border p-2 transition-colors sm:min-h-[86px] ${
- c.inMonth
- ? "border-outline-variant/70 bg-surface-container-lowest hover:border-primary/50"
+                        c.inMonth
+                          ? "border-outline-variant/70 bg-surface-container-lowest hover:border-primary/50"
                           : "border-transparent bg-transparent"
                       }`}
                     >

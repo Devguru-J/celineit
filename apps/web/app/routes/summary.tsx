@@ -145,7 +145,7 @@ export default function Summary() {
                         <Link to={`/trends?brand=${row.slug}&platform=all`} className="group flex items-center gap-3">
                           <span
                             className={`w-5 shrink-0 text-center font-metric-md text-[15px] tabular-nums ${
- rank === 0 ? "text-primary" : "text-on-surface-variant"
+                              rank === 0 ? "text-primary" : "text-on-surface-variant"
                             }`}
                           >
                             {rank + 1}
@@ -252,7 +252,7 @@ export default function Summary() {
               <div className="mb-3 flex items-center justify-between">
                 <PlatformChip platform={q.platform} withIcon />
                 <span className={`rounded px-2 py-1 font-label-caps text-[10px] ${
- q.status === "fresh"
+                  q.status === "fresh"
                     ? "bg-primary-container text-on-primary-container"
                     : q.status === "stale"
                       ? "bg-surface-container text-on-surface-variant"

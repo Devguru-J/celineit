@@ -116,7 +116,7 @@ export default function Feed() {
                 key={p}
                 onClick={() => setParam("platform", p)}
                 className={`shrink-0 rounded-full px-3 py-1 font-body-sm text-body-sm transition-colors ${
- platform === p ? "bg-primary text-on-primary" : "border border-outline-variant bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
+                  platform === p ? "bg-primary text-on-primary" : "border border-outline-variant bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
                 }`}
               >
                 {p === "all" ? "전체" : PLATFORM_META[p].label}
@@ -135,7 +135,7 @@ export default function Feed() {
                 key={k}
                 onClick={() => setParam("kind", k)}
                 className={`shrink-0 rounded-full px-3 py-1 font-body-sm text-body-sm transition-colors ${
- kind === k ? "bg-primary text-on-primary" : "border border-outline-variant bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
+                  kind === k ? "bg-primary text-on-primary" : "border border-outline-variant bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
                 }`}
               >
                 {k === "all" ? "전체" : k === "ad" ? "광고" : "게시물"}
@@ -174,7 +174,7 @@ export default function Feed() {
                 title={f.label}
                 aria-pressed={formatSet.has(f.key)}
                 className={`material-symbols-outlined notranslate rounded p-1 text-[20px] transition-colors ${
- formatSet.has(f.key) ? "text-primary" : "text-outline hover:text-on-surface-variant"
+                  formatSet.has(f.key) ? "text-primary" : "text-outline hover:text-on-surface-variant"
                 }`}
               >
                 {f.icon}

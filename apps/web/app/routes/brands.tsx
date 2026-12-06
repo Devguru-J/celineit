@@ -78,7 +78,7 @@ export default function Brands() {
               type="button"
               onClick={() => toggleWatch(b.slug)}
               className={`absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded border border-outline-variant bg-surface/92 shadow-xs backdrop-blur-sm transition-colors hover:border-primary/70 ${
- watchlist.includes(b.slug) ? "text-primary" : "text-on-surface-variant"
+                watchlist.includes(b.slug) ? "text-primary" : "text-on-surface-variant"
               }`}
               aria-label={`${b.name} watchlist`}
             >

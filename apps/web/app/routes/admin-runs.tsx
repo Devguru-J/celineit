@@ -273,8 +273,8 @@ export default function AdminRuns() {
                         disabled={ids.length === 0}
                         onClick={() => togglePlatform(platform)}
                         className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-left transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] ${
- checked
- ? "bg-primary text-on-primary"
+                          checked
+                            ? "bg-primary text-on-primary"
                             : "bg-surface-container-lowest text-on-surface hover:bg-surface-container"
                         } disabled:cursor-not-allowed disabled:opacity-40`}
                       >
@@ -323,8 +323,8 @@ export default function AdminRuns() {
                                 )
                               }
                               className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] ${
- accountChecked
- ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/40"
+                                accountChecked
+                                  ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/40"
                                   : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
                               }`}
                             >
@@ -385,7 +385,7 @@ export default function AdminRuns() {
               </div>
               {actionData && (
                 <div className={`mt-5 flex items-start gap-2.5 rounded-lg p-4 font-body-sm text-body-sm ${
- actionData.ok ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
+                  actionData.ok ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
                 }`}>
                   <span className="material-symbols-outlined notranslate text-[18px]">
                     {actionData.ok ? "check_circle" : "error"}
@@ -541,13 +541,13 @@ function SortableTh({
         type="button"
         onClick={() => onSort(sortKey)}
         className={`group inline-flex items-center gap-1 font-label-caps text-label-caps transition-colors duration-200 focus-visible:outline-hidden focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary/60 ${
- active ? "text-primary" : "text-on-surface-variant hover:text-on-surface"
+          active ? "text-primary" : "text-on-surface-variant hover:text-on-surface"
         }`}
       >
         {label}
         <span
           className={`material-symbols-outlined notranslate text-[16px] transition-all duration-200 ${
- active ? `text-primary ${sort.dir === "asc" ? "rotate-180" : ""}` : "opacity-0 group-hover:opacity-50"
+            active ? `text-primary ${sort.dir === "asc" ? "rotate-180" : ""}` : "opacity-0 group-hover:opacity-50"
           }`}
         >
           expand_more
@@ -587,7 +587,7 @@ function RunStatusRow({
   return (
     <div
       className={`flex items-center justify-between gap-2 rounded-lg bg-surface-container-low p-3 ${
- emphasize ? "shadow-[inset_3px_0_0_var(--color-primary)]" : ""
+        emphasize ? "shadow-[inset_3px_0_0_var(--color-primary)]" : ""
       }`}
     >
       <span className="min-w-0">
