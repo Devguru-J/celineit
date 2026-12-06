@@ -12,3 +12,4 @@ build/
 *.jpeg
 /*.png
 .superpowers/
+apps/web/.visual/
