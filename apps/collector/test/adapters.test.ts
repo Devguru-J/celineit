@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getAdapter } from "../src/adapters";
+import { getAdapter, type AccountInput } from "../src/adapters";
 import metaFixture from "./fixtures/meta-ads.json";
 import igFixture from "./fixtures/instagram.json";
 import twFixture from "./fixtures/twitter.json";
@@ -112,7 +112,7 @@ describe("방어적 파싱", () => {
 });
 
 describe("buildInput 비용 상한", () => {
-  const acct = { id: "x", platform: "meta_ads" as const, handle: "anua", profileUrl: null, apifyInput: null };
+  const acct: AccountInput = { handle: "anua", profileUrl: null, apifyInput: null };
 
   it("meta_ads: resultsLimit 이 항상 maxItems 로 들어간다", () => {
     const input = getAdapter("meta_ads").buildInput(acct, { maxItems: 15 }) as Record<string, unknown>;
@@ -123,7 +123,7 @@ describe("buildInput 비용 상한", () => {
     const bigger = getAdapter("meta_ads").buildInput({ ...acct, apifyInput: { resultsLimit: 500 } }, { maxItems: 15 }) as Record<string, unknown>;
     expect(bigger.resultsLimit).toBe(15);
     const smaller = getAdapter("instagram").buildInput(
-      { ...acct, platform: "instagram", apifyInput: { resultsLimit: 5 } },
+      { ...acct, apifyInput: { resultsLimit: 5 } },
       { maxItems: 50 },
     ) as Record<string, unknown>;
     expect(smaller.resultsLimit).toBe(5);
