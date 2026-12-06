@@ -34,7 +34,7 @@ export function VideoGrid({
       {sorted.map((v, i) => (
         <div key={v.id} className="group cursor-pointer" onClick={() => onOpen(v.id, vertical)}>
           <div
-            className={`relative mb-3 overflow-hidden rounded border border-outline-variant bg-surface-container-low transition-all group-hover:border-primary ${vertical ? "aspect-[9/16]" : "aspect-video"}`}
+            className={`relative mb-3 overflow-hidden rounded border border-outline-variant bg-surface-container-low transition-all group-hover:border-primary ${vertical ? "aspect-9/16" : "aspect-video"}`}
           >
             <img
               loading="lazy"
@@ -92,14 +92,14 @@ export function VerticalGrid({
           rel="noopener noreferrer"
           className="group cursor-pointer"
         >
-          <div className="relative aspect-[9/16] overflow-hidden rounded-xl border border-outline-variant transition-all group-hover:border-primary">
+          <div className="relative aspect-9/16 overflow-hidden rounded-xl border border-outline-variant transition-all group-hover:border-primary">
             <img
               loading="lazy"
               src={imgProxy(r.thumbnail)}
               alt=""
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/85 via-transparent to-transparent" />
             <RankBadge rank={i + 1} round />
             <div className="absolute inset-x-3 bottom-3">
               <p className="mb-1 line-clamp-1 text-[12px] font-bold text-white">{r.title}</p>

@@ -10,14 +10,14 @@ export function PlayerModal({
 }) {
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-100 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div className={`flex flex-col gap-3 ${vertical ? "w-auto" : "w-full max-w-4xl"}`}>
         <div
-          className={`overflow-hidden rounded-xl border border-outline-variant bg-black shadow-2xl ${vertical ? "aspect-[9/16] h-[80vh]" : "aspect-video w-full"}`}
+          className={`overflow-hidden rounded-xl border border-outline-variant bg-black shadow-2xl ${vertical ? "aspect-9/16 h-[80vh]" : "aspect-video w-full"}`}
         >
           <iframe
             title="youtube-player"

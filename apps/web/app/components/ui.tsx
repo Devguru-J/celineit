@@ -34,7 +34,7 @@ export function MediaPlaceholder({
   const g = gradients[h % gradients.length];
   const icon = format === "video" ? "play_circle" : format === "carousel" ? "collections" : "image";
   return (
-    <div className={`surface-grid relative overflow-hidden bg-gradient-to-br ${g} ${className}`}>
+    <div className={`surface-grid relative overflow-hidden bg-linear-to-br ${g} ${className}`}>
       <span className="material-symbols-outlined notranslate absolute inset-0 m-auto h-fit w-fit text-[28px] text-primary/55">
         {icon}
       </span>
@@ -70,7 +70,7 @@ export function MediaImage({
         }}
       />
       {format === "video" && (
-        <span className="material-symbols-outlined notranslate absolute top-1.5 right-1.5 text-white drop-shadow text-[20px]">
+        <span className="material-symbols-outlined notranslate absolute top-1.5 right-1.5 text-white drop-shadow-sm text-[20px]">
           play_circle
         </span>
       )}

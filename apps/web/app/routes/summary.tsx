@@ -122,7 +122,7 @@ export default function Summary() {
           <div className="overflow-x-auto pb-2 pt-1">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <thead>
-                <tr className="bg-white/[0.02]">
+                <tr className="bg-white/2">
                   <th className="px-container-padding py-3 font-label-caps text-label-caps uppercase text-on-surface-variant">
                     브랜드
                   </th>
@@ -276,7 +276,8 @@ export default function Summary() {
         <Card className="lg:col-span-2 overflow-hidden">
           <CardHeader title="최근 변경" />
           <div className="timeline-line relative p-4 sm:p-container-padding">
-            <div className="space-y-8">
+            {/* 자식 Link 가 -m-2 라 space-y 대신 gap 사용(v4 space-y 는 자식 마진에 덮인다). gap-12 - 1rem = 항목 간격 2rem */}
+            <div className="flex flex-col gap-12">
               {recent.length === 0 && <p className="text-on-surface-variant font-body-md text-body-md">아직 데이터가 없습니다.</p>}
               {recent.map((c) => {
                 const m = CHANGE_META[c.kind];
@@ -290,10 +291,10 @@ export default function Summary() {
                       <img
                         src={c.imageUrl}
                         alt=""
-                        className="h-[40px] w-[40px] flex-shrink-0 rounded-lg border-2 border-surface object-cover"
+                        className="h-[40px] w-[40px] shrink-0 rounded-lg border-2 border-surface object-cover"
                       />
                     ) : (
-                      <div className={`flex h-[40px] w-[40px] flex-shrink-0 items-center justify-center rounded-full border-2 border-surface ${m.cls}`}>
+                      <div className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border-2 border-surface ${m.cls}`}>
                         <span className="material-symbols-outlined notranslate text-[20px]">{m.icon}</span>
                       </div>
                     )}

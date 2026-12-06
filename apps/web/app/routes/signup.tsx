@@ -29,7 +29,7 @@ export async function action({ request }: { request: Request }) {
 
 const GOLD = "#C8A45D";
 const inputCls =
-  "w-full rounded-lg border border-white/15 bg-[#17171A] px-3.5 py-2.5 text-[14px] text-[#E7E2DC] placeholder:text-white/25 focus:border-[#C8A45D] focus:outline-none";
+  "w-full rounded-lg border border-white/15 bg-[#17171A] px-3.5 py-2.5 text-[14px] text-[#E7E2DC] placeholder:text-white/25 focus:border-[#C8A45D] focus:outline-hidden";
 const labelCls = "mb-1.5 block text-[12.5px] font-semibold text-white/70";
 
 export default function Signup() {
@@ -85,7 +85,7 @@ export default function Signup() {
           >
             {submitting ? "생성 중…" : "계정 만들기"}
           </button>
-          {actionData?.error && <p className="text-[12.5px] text-[#E08F8F]">{actionData.error}</p>}
+          {actionData?.error && <p className="text-[12.5px] text-danger">{actionData.error}</p>}
         </Form>
 
         <p className="mt-6 text-center text-[13px] text-white/45">

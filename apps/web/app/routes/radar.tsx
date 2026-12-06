@@ -241,7 +241,7 @@ export default function Radar({ loaderData }: { loaderData: { categories: string
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="유튜브 검색어 입력 (예: AI 광고)"
-              className="w-72 rounded-full border border-outline-variant bg-surface-container-lowest py-2 pl-10 pr-4 font-body-sm text-body-sm text-on-surface outline-none transition-colors focus:border-primary"
+              className="w-72 rounded-full border border-outline-variant bg-surface-container-lowest py-2 pl-10 pr-4 font-body-sm text-body-sm text-on-surface outline-hidden transition-colors focus:border-primary"
             />
           </form>
           <button
@@ -289,7 +289,7 @@ export default function Radar({ loaderData }: { loaderData: { categories: string
                   type="button"
                   key={p.key}
                   onClick={() => setPeriod(p.key)}
-                  className={`rounded-sm px-3 py-1 font-body-sm text-body-sm transition-colors ${
+                  className={`rounded-xs px-3 py-1 font-body-sm text-body-sm transition-colors ${
                     period === p.key
                       ? "bg-surface-container-high text-on-surface"
                       : "text-on-surface-variant hover:text-on-surface"

@@ -106,7 +106,7 @@ export default function AdminUsers() {
               type="email"
               required
               placeholder="name@company.com"
-              className="rounded-lg border border-transparent bg-surface-container-low px-3.5 py-2.5 font-body-sm text-body-sm transition-colors duration-200 placeholder:text-on-surface-variant/60 focus:border-primary/50 focus:outline-none"
+              className="rounded-lg border border-transparent bg-surface-container-low px-3.5 py-2.5 font-body-sm text-body-sm transition-colors duration-200 placeholder:text-on-surface-variant/60 focus:border-primary/50 focus:outline-hidden"
             />
           </div>
           <div className="flex min-w-48 flex-col gap-1.5">
@@ -119,13 +119,13 @@ export default function AdminUsers() {
               minLength={8}
               placeholder="임시 비밀번호"
               autoComplete="off"
-              className="rounded-lg border border-transparent bg-surface-container-low px-3.5 py-2.5 font-body-sm text-body-sm transition-colors duration-200 placeholder:text-on-surface-variant/60 focus:border-primary/50 focus:outline-none"
+              className="rounded-lg border border-transparent bg-surface-container-low px-3.5 py-2.5 font-body-sm text-body-sm transition-colors duration-200 placeholder:text-on-surface-variant/60 focus:border-primary/50 focus:outline-hidden"
             />
           </div>
           <button
             type="submit"
             disabled={busy || !configured}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-5 py-2.5 font-body-sm text-body-sm font-semibold text-on-primary shadow-[0_2px_12px_rgba(200,164,93,0.3)] transition-all duration-200 hover:bg-primary-fixed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] disabled:opacity-50 disabled:shadow-none"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-5 py-2.5 font-body-sm text-body-sm font-semibold text-on-primary shadow-[0_2px_12px_rgba(200,164,93,0.3)] transition-all duration-200 hover:bg-primary-fixed focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] disabled:opacity-50 disabled:shadow-none"
           >
             <span className="material-symbols-outlined notranslate text-[18px]">add</span>
             추가
@@ -144,7 +144,7 @@ export default function AdminUsers() {
         <div className="mt-4 overflow-x-auto pb-2">
           <table className="w-full min-w-[760px] text-left">
             <thead>
-              <tr className="bg-white/[0.02] font-label-caps text-label-caps uppercase text-on-surface-variant">
+              <tr className="bg-white/2 font-label-caps text-label-caps uppercase text-on-surface-variant">
                 <th className="px-6 py-3.5 font-semibold sm:px-7">이메일</th>
                 <th className="px-6 py-3.5 font-semibold sm:px-7">생성일</th>
                 <th className="px-6 py-3.5 font-semibold sm:px-7">마지막 로그인</th>
@@ -184,12 +184,12 @@ export default function AdminUsers() {
                         minLength={8}
                         placeholder="새 비밀번호"
                         autoComplete="off"
-                        className="w-36 rounded-lg border border-transparent bg-surface-container-low px-3 py-2 font-body-sm text-body-sm transition-colors duration-200 placeholder:text-on-surface-variant/60 focus:border-primary/50 focus:outline-none"
+                        className="w-36 rounded-lg border border-transparent bg-surface-container-low px-3 py-2 font-body-sm text-body-sm transition-colors duration-200 placeholder:text-on-surface-variant/60 focus:border-primary/50 focus:outline-hidden"
                       />
                       <button
                         type="submit"
                         disabled={busy}
-                        className="rounded-lg bg-surface-container-lowest px-3.5 py-2 text-on-surface-variant transition-colors duration-200 hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] disabled:opacity-50"
+                        className="rounded-lg bg-surface-container-lowest px-3.5 py-2 text-on-surface-variant transition-colors duration-200 hover:bg-surface-container hover:text-on-surface focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] disabled:opacity-50"
                       >
                         변경
                       </button>
@@ -207,7 +207,7 @@ export default function AdminUsers() {
                       <button
                         type="submit"
                         disabled={busy}
-                        className="rounded-lg px-3.5 py-2 text-danger transition-colors duration-200 hover:bg-danger/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/60 active:scale-[0.98] disabled:opacity-50"
+                        className="rounded-lg px-3.5 py-2 text-danger transition-colors duration-200 hover:bg-danger/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-danger/60 active:scale-[0.98] disabled:opacity-50"
                       >
                         삭제
                       </button>

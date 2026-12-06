@@ -103,7 +103,7 @@ export function ErrorBoundary() {
       <div className="w-full max-w-md rounded-xl bg-surface p-8 shadow-[0_1px_3px_rgba(0,0,0,0.4),0_12px_32px_rgba(0,0,0,0.16)]">
         <p className="font-label-muted text-label-muted text-primary">Celine Intelligence · {status}</p>
         <h1 className="mt-2 font-headline-sm text-headline-sm font-bold">{title}</h1>
-        <p className="mt-3 break-words font-body-sm text-body-sm text-on-surface-variant">{detail}</p>
+        <p className="mt-3 wrap-break-word font-body-sm text-body-sm text-on-surface-variant">{detail}</p>
         <div className="mt-6 flex gap-2">
           <a href="/" className="rounded-lg bg-primary px-4 py-2 font-body-sm text-body-sm font-semibold text-on-primary">
             요약으로 이동

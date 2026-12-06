@@ -242,7 +242,7 @@ export default function AdminRuns() {
             <button
               type="button"
               onClick={toggleAll}
-              className="rounded-lg bg-surface-container-lowest px-3.5 py-2 font-label-muted text-label-muted text-on-surface-variant transition-colors duration-200 hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98]"
+              className="rounded-lg bg-surface-container-lowest px-3.5 py-2 font-label-muted text-label-muted text-on-surface-variant transition-colors duration-200 hover:bg-surface-container hover:text-on-surface focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98]"
             >
               {selectedAccounts.length === allAccountIds.length ? "전체 해제" : "전체 선택"}
             </button>
@@ -272,7 +272,7 @@ export default function AdminRuns() {
                         type="button"
                         disabled={ids.length === 0}
                         onClick={() => togglePlatform(platform)}
-                        className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] ${
+                        className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-left transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] ${
                           checked
                             ? "bg-primary text-on-primary shadow-[0_2px_8px_rgba(200,164,93,0.35)]"
                             : "bg-surface-container-lowest text-on-surface hover:bg-surface-container"
@@ -298,7 +298,7 @@ export default function AdminRuns() {
                       <button
                         type="button"
                         onClick={() => toggleBrand(accountIds)}
-                        className="flex w-full items-center justify-between gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                        className="flex w-full items-center justify-between gap-3 rounded-lg text-left focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60"
                       >
                         <span className="min-w-0">
                           <span className="block truncate font-body-md text-body-md font-semibold">{brand.name}</span>
@@ -322,7 +322,7 @@ export default function AdminRuns() {
                                     : [...selectedAccounts, account.id],
                                 )
                               }
-                              className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] ${
+                              className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] ${
                                 accountChecked
                                   ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/40"
                                   : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
@@ -346,7 +346,7 @@ export default function AdminRuns() {
                 <button
                   type="button"
                   onClick={() => revalidator.revalidate()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-surface-container-lowest px-2.5 py-1.5 font-label-muted text-[11px] text-on-surface-variant transition-colors duration-200 hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-surface-container-lowest px-2.5 py-1.5 font-label-muted text-[11px] text-on-surface-variant transition-colors duration-200 hover:bg-surface-container hover:text-on-surface focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98]"
                 >
                   <span className="material-symbols-outlined notranslate text-[15px]">refresh</span>
                   상태 갱신
@@ -365,7 +365,7 @@ export default function AdminRuns() {
                     min={1}
                     max={200}
                     defaultValue={50}
-                    className="mt-1.5 w-full rounded-lg border border-transparent bg-surface-container-low px-2.5 py-1.5 font-body-md text-body-md tabular-nums transition-colors duration-200 focus:border-primary/50 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-transparent bg-surface-container-low px-2.5 py-1.5 font-body-md text-body-md tabular-nums transition-colors duration-200 focus:border-primary/50 focus:outline-hidden"
                   />
                 </label>
               </div>
@@ -435,7 +435,9 @@ export default function AdminRuns() {
                 )}
                 {recentProgressRuns.length > 0 && (
                   <div className="mt-4 space-y-2.5 border-t border-white/5 pt-4">
-                    <span className="font-label-muted text-[11px] text-on-surface-variant">최근 실행</span>
+                    <div>
+                      <span className="font-label-muted text-[11px] text-on-surface-variant">최근 실행</span>
+                    </div>
                     <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
                       {recentProgressRuns.map((run) => (
                         <RunStatusRow key={run.id} run={run} />
@@ -447,7 +449,7 @@ export default function AdminRuns() {
               <button
                 type="submit"
                 disabled={selectedAccounts.length === 0 || isSubmitting}
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-body-md text-body-md font-semibold text-on-primary shadow-[0_2px_12px_rgba(200,164,93,0.3)] transition-all duration-200 hover:bg-primary-fixed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-body-md text-body-md font-semibold text-on-primary shadow-[0_2px_12px_rgba(200,164,93,0.3)] transition-all duration-200 hover:bg-primary-fixed focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
               >
                 <span className="material-symbols-outlined notranslate text-[20px]">{isSubmitting ? "hourglass_top" : "play_arrow"}</span>
                 {isSubmitting ? "수집 요청 중" : "Apify 수집 시작"}
@@ -471,7 +473,7 @@ export default function AdminRuns() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full rounded-lg border border-transparent bg-surface-container-lowest py-2.5 pl-11 pr-3.5 font-body-sm text-body-sm transition-colors duration-200 placeholder:text-on-surface-variant/70 focus:border-primary/40 focus:outline-none"
+              className="w-full rounded-lg border border-transparent bg-surface-container-lowest py-2.5 pl-11 pr-3.5 font-body-sm text-body-sm transition-colors duration-200 placeholder:text-on-surface-variant/70 focus:border-primary/40 focus:outline-hidden"
               placeholder="브랜드, 플랫폼, 오류 검색"
             />
           </div>
@@ -482,7 +484,7 @@ export default function AdminRuns() {
         <div className="overflow-x-auto pb-2">
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
-              <tr className="bg-white/[0.02]">
+              <tr className="bg-white/2">
                 <SortableTh label="브랜드" sortKey="brand" sort={sort} onSort={toggleSort} />
                 <th className="px-6 py-3.5 text-left font-label-caps text-label-caps uppercase text-on-surface-variant sm:px-7">플랫폼</th>
                 <SortableTh label="실행 시각" sortKey="startedAt" sort={sort} onSort={toggleSort} />
@@ -538,7 +540,7 @@ function SortableTh({
       <button
         type="button"
         onClick={() => onSort(sortKey)}
-        className={`group inline-flex items-center gap-1 font-label-caps text-label-caps uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary/60 ${
+        className={`group inline-flex items-center gap-1 font-label-caps text-label-caps uppercase transition-colors duration-200 focus-visible:outline-hidden focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary/60 ${
           active ? "text-primary" : "text-on-surface-variant hover:text-on-surface"
         }`}
       >

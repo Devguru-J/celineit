@@ -30,14 +30,16 @@ export default function BrandDetail() {
 
   return (
     <div className="space-y-card-gap p-4 sm:p-container-padding">
-      <Link to="/brands" className="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary font-body-sm text-body-sm">
-        <span className="material-symbols-outlined notranslate text-[18px]">arrow_back</span> 브랜드 목록으로
-      </Link>
+      <div>
+        <Link to="/brands" className="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary font-body-sm text-body-sm">
+          <span className="material-symbols-outlined notranslate text-[18px]">arrow_back</span> 브랜드 목록으로
+        </Link>
+      </div>
 
       {/* 헤더 */}
       <Card className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-container-padding">
         <div className="flex items-center gap-4">
-          <BrandLogo slug={brand.slug} name={brand.name} className="h-14 w-14 shadow-sm" />
+          <BrandLogo slug={brand.slug} name={brand.name} className="h-14 w-14 shadow-xs" />
           <div>
             <h2 className="font-metric-md text-metric-md">{brand.name}</h2>
             <div className="flex items-center gap-1.5 mt-1.5">

@@ -151,7 +151,7 @@ export default function Feed() {
           <select
             value={brandSlug}
             onChange={(e) => setParam("brand", e.target.value)}
-            className="cursor-pointer border-none bg-transparent p-0 font-body-sm text-body-sm font-medium focus:outline-none focus:ring-0"
+            className="cursor-pointer border-none bg-transparent p-0 font-body-sm text-body-sm font-medium focus:outline-hidden focus:ring-0"
           >
             <option value="all">전체 브랜드</option>
             {brandOptions.map((b) => (
@@ -212,7 +212,7 @@ export default function Feed() {
             <select
               value={String(sinceDays ?? "all")}
               onChange={(e) => setParam("period", e.target.value === "all" ? null : e.target.value)}
-              className="cursor-pointer appearance-none rounded-lg border border-outline-variant bg-surface-container-low py-2 pl-9 pr-8 font-body-sm text-body-sm font-medium hover:bg-surface-container focus:outline-none focus:ring-1 focus:ring-primary"
+              className="cursor-pointer appearance-none rounded-lg border border-outline-variant bg-surface-container-low py-2 pl-9 pr-8 font-body-sm text-body-sm font-medium hover:bg-surface-container focus:outline-hidden focus:ring-1 focus:ring-primary"
             >
               {PERIODS.map((p) => (
                 <option key={String(p.key)} value={String(p.key)}>

@@ -45,7 +45,7 @@ export function AccountManager({
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && submit()}
             placeholder={placeholder}
-            className="w-56 rounded border border-outline-variant bg-surface-container-lowest px-3 py-1 font-body-sm text-body-sm text-on-surface outline-none transition-colors focus:border-primary"
+            className="w-56 rounded border border-outline-variant bg-surface-container-lowest px-3 py-1 font-body-sm text-body-sm text-on-surface outline-hidden transition-colors focus:border-primary"
           />
           <button
             type="button"

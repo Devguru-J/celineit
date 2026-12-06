@@ -8,12 +8,12 @@ function OverlayBadges({ item: i }: { item: FeedItem }) {
   const m = PLATFORM_META[i.platform];
   return (
     <div className="absolute left-3 top-3 z-10 flex gap-2">
-      <span className="flex items-center gap-1 rounded-full bg-[#F4F4F4]/90 px-2 py-0.5 font-label-muted text-[10px] font-bold text-black backdrop-blur-sm">
+      <span className="flex items-center gap-1 rounded-full bg-[#F4F4F4]/90 px-2 py-0.5 font-label-muted text-[10px] font-bold text-black backdrop-blur-xs">
         <span className={`h-1.5 w-1.5 rounded-full ${m.dot}`} />
         {m.short}
       </span>
       <span
-        className={`rounded-full px-2 py-0.5 font-label-muted text-[10px] font-bold text-white backdrop-blur-sm ${
+        className={`rounded-full px-2 py-0.5 font-label-muted text-[10px] font-bold text-white backdrop-blur-xs ${
           i.kind === "ad" ? "bg-primary/90" : "bg-secondary/90"
         }`}
       >
@@ -27,7 +27,7 @@ function OverlayBadges({ item: i }: { item: FeedItem }) {
 function aspectClass(format: FeedItem["format"]): string {
   if (format === "video") return "aspect-video bg-black";
   if (format === "carousel") return "aspect-square";
-  return "aspect-[4/5]";
+  return "aspect-4/5";
 }
 
 // 게시물/광고 카드 (통합 피드·브랜드 상세 공유). masonry 아이템.
@@ -37,7 +37,7 @@ export function FeedItemCard({ item: i }: { item: FeedItem }) {
 
   return (
     <Link to={`/item/${i.kind}/${i.id}`} className="mb-card-gap block break-inside-avoid">
-      <article className="overflow-hidden rounded-lg border border-outline-variant bg-surface shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+      <article className="overflow-hidden rounded-lg border border-outline-variant bg-surface shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
         {i.imageUrl ? (
           <div className="relative">
             <MediaImage src={i.imageUrl} seed={i.id + (i.text ?? "")} format={null} className={`w-full ${aspectClass(i.format)}`} />
@@ -48,7 +48,7 @@ export function FeedItemCard({ item: i }: { item: FeedItem }) {
               </span>
             )}
             {showCarousel && (
-              <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-black/50 px-2 py-1 font-label-muted text-[10px] font-medium text-white backdrop-blur-sm tabular-nums">
+              <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-black/50 px-2 py-1 font-label-muted text-[10px] font-medium text-white backdrop-blur-xs tabular-nums">
                 <span className="material-symbols-outlined notranslate text-[12px]">view_carousel</span>
                 1/{Math.max(i.mediaCount ?? 0, 2)}
               </span>

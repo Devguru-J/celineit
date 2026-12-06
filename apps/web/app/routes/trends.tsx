@@ -311,7 +311,7 @@ export default function Trends() {
                 <tr key={p.id} className="transition-colors hover:bg-surface-dim/30">
                   <td className="px-container-padding py-3">
                     <Link to={`/item/post/${p.id}`} className="flex items-center gap-3">
-                      <MediaImage src={p.imageUrl} seed={p.id + (p.caption ?? "")} format={p.format} className="h-12 w-12 flex-shrink-0 rounded" />
+                      <MediaImage src={p.imageUrl} seed={p.id + (p.caption ?? "")} format={p.format} className="h-12 w-12 shrink-0 rounded" />
                       <span className="max-w-[360px] truncate font-body-md text-body-md font-semibold">{p.caption}</span>
                     </Link>
                   </td>

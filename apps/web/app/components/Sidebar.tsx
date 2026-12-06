@@ -40,7 +40,7 @@ export function Sidebar({ userEmail, isAdmin = true }: { userEmail?: string | nu
             end={item.end}
             className={({ isActive }) =>
               [
-                "flex items-center gap-3 px-4 py-2.5 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C28A]/70 active:scale-[0.98]",
+                "flex items-center gap-3 px-4 py-2.5 rounded transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D8C28A]/70 active:scale-[0.98]",
                 isActive
                   ? "bg-[#C8A45D] font-semibold text-black shadow-[inset_3px_0_0_rgba(255,255,255,0.44)]"
                   : "text-[#F4F4F4] hover:bg-white/10 hover:text-white",
@@ -80,7 +80,7 @@ export function MobileNav() {
   const items = NAV_ITEMS.slice(0, 5);
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-[#2C2C2C] bg-[#1C1C1C]/96 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.18)] backdrop-blur lg:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-[#2C2C2C] bg-[#1C1C1C]/96 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 shadow-[0_-8px_24px_rgba(0,0,0,0.18)] backdrop-blur-sm lg:hidden">
       <div className="grid grid-cols-5 gap-1">
         {items.map((item) => (
           <NavLink
@@ -89,7 +89,7 @@ export function MobileNav() {
             end={item.end}
             className={({ isActive }) =>
               [
-                "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded px-1 text-[10px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D8C28A]/70 active:scale-[0.98]",
+                "flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded px-1 text-[10px] font-semibold transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D8C28A]/70 active:scale-[0.98]",
                 isActive
                   ? "bg-[#C8A45D] text-black"
                   : "text-[#F4F4F4] hover:bg-white/10 hover:text-white",

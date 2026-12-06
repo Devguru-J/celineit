@@ -23,9 +23,11 @@ export default function ItemDetail() {
 
   return (
     <div className="max-w-[1100px] space-y-card-gap p-4 sm:p-container-padding">
-      <Link to="/feed" className="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary font-body-sm text-body-sm">
-        <span className="material-symbols-outlined notranslate text-[18px]">arrow_back</span> 피드로
-      </Link>
+      <div>
+        <Link to="/feed" className="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary font-body-sm text-body-sm">
+          <span className="material-symbols-outlined notranslate text-[18px]">arrow_back</span> 피드로
+        </Link>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-card-gap">
         {/* 미디어 갤러리 */}

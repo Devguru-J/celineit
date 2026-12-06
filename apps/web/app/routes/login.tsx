@@ -46,7 +46,7 @@ export default function Login() {
       {/* ── 좌측 브랜드 패널 (데스크톱 전용) ─────────────────── */}
       <div className="relative hidden flex-1 overflow-hidden lg:block">
         {/* 배경: 그라디언트 + 그리드. /login-hero.jpg 를 public 에 넣으면 사진이 깔린다. */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1E1C18] via-[#17171A] to-[#0F0F11]" />
+        <div className="absolute inset-0 bg-linear-to-br from-[#1E1C18] via-[#17171A] to-[#0F0F11]" />
         <div
           className="absolute inset-0 bg-cover bg-center opacity-45"
           style={{ backgroundImage: "url(/login-hero.jpg)" }}
@@ -59,7 +59,7 @@ export default function Login() {
             backgroundSize: "56px 56px",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#141416] via-transparent to-[#141416]/60" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#141416] via-transparent to-[#141416]/60" />
         <div
           className="absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full opacity-20 blur-3xl"
           style={{ background: `radial-gradient(circle, ${GOLD}, transparent 70%)` }}
@@ -85,7 +85,7 @@ export default function Login() {
               Celine Intelligence · Japan Market
             </span>
           </div>
-          <h1 className="text-[40px] font-bold leading-[1.25] tracking-tight">
+          <h1 className="text-[40px] font-bold leading-tight tracking-tight">
             일본 K-뷰티 경쟁의
             <br />
             흐름을 <span style={{ color: GOLD }}>한눈에</span>.
@@ -138,7 +138,7 @@ export default function Login() {
                 autoFocus
                 autoComplete="username"
                 placeholder="name@company.com"
-                className="w-full rounded-lg border border-white/15 bg-[#17171A] px-3.5 py-2.5 text-[14px] text-[#E7E2DC] placeholder:text-white/25 focus:border-[#C8A45D] focus:outline-none"
+                className="w-full rounded-lg border border-white/15 bg-[#17171A] px-3.5 py-2.5 text-[14px] text-[#E7E2DC] placeholder:text-white/25 focus:border-[#C8A45D] focus:outline-hidden"
               />
             </div>
             <div>
@@ -152,7 +152,7 @@ export default function Login() {
                 required
                 autoComplete="current-password"
                 placeholder="비밀번호를 입력하세요"
-                className="w-full rounded-lg border border-white/15 bg-[#17171A] px-3.5 py-2.5 text-[14px] text-[#E7E2DC] placeholder:text-white/25 focus:border-[#C8A45D] focus:outline-none"
+                className="w-full rounded-lg border border-white/15 bg-[#17171A] px-3.5 py-2.5 text-[14px] text-[#E7E2DC] placeholder:text-white/25 focus:border-[#C8A45D] focus:outline-hidden"
               />
             </div>
             <button
@@ -164,11 +164,11 @@ export default function Login() {
               {submitting ? "확인 중…" : "로그인 →"}
             </button>
             {actionData?.error && (
-              <p className="text-[12.5px] text-[#E08F8F]">{actionData.error}</p>
+              <p className="text-[12.5px] text-danger">{actionData.error}</p>
             )}
           </Form>
 
-          <div className="mt-8 rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-[12.5px] leading-relaxed text-white/45">
+          <div className="mt-8 rounded-lg border border-white/10 bg-white/3 px-4 py-3 text-[12.5px] leading-relaxed text-white/45">
             계정이 없나요? 가입 코드가 있다면{" "}
             <a href="/signup" className="font-semibold" style={{ color: GOLD }}>
               회원가입

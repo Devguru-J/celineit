@@ -39,7 +39,7 @@ export default function WinningAds() {
             {ads.map((a, idx) => (
               <Link key={a.id} to={`/item/ad/${a.id}`} className="flex items-start gap-3 px-4 py-4 transition-colors hover:bg-surface-dim/30 sm:items-center sm:gap-4 sm:px-container-padding">
                 <span className="w-6 shrink-0 text-center font-metric-md text-metric-md tabular-nums text-on-surface-variant sm:w-8">{idx + 1}</span>
-                <MediaImage src={a.imageUrl} seed={a.id + (a.copy ?? "")} format={a.format} className="h-14 w-14 flex-shrink-0 rounded sm:h-16 sm:w-16" />
+                <MediaImage src={a.imageUrl} seed={a.id + (a.copy ?? "")} format={a.format} className="h-14 w-14 shrink-0 rounded sm:h-16 sm:w-16" />
                 <div className="flex-1 min-w-0">
                   <div className="mb-1 flex min-w-0 flex-wrap items-center gap-2">
                     <PlatformChip platform={a.platform} withIcon />
