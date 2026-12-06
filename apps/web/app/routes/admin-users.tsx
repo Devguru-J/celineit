@@ -62,7 +62,7 @@ export default function AdminUsers() {
   return (
     <div className="mx-auto max-w-[1080px] space-y-6 p-4 sm:p-8">
       <header>
-        <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">Access control</span>
+        <span className="font-label-caps text-label-caps text-on-surface-variant">접근 권한</span>
         <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-on-surface">계정 관리</h1>
         <p className="mt-1.5 max-w-[60ch] font-body-sm text-body-sm text-on-surface-variant">
           이 사이트에 로그인할 수 있는 계정을 관리합니다. 비밀번호는 안전하게 Supabase Auth 에 저장됩니다.
@@ -125,7 +125,7 @@ export default function AdminUsers() {
           <button
             type="submit"
             disabled={busy || !configured}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-5 py-2.5 font-body-sm text-body-sm font-semibold text-on-primary shadow-[0_2px_12px_rgba(200,164,93,0.3)] transition-all duration-200 hover:bg-primary-fixed focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] disabled:opacity-50 disabled:shadow-none"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-5 py-2.5 font-body-sm text-body-sm font-semibold text-on-primary transition-all duration-200 hover:bg-primary-fixed focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] disabled:opacity-50 disabled:shadow-none"
           >
             <span className="material-symbols-outlined notranslate text-[18px]">add</span>
             추가
@@ -144,7 +144,7 @@ export default function AdminUsers() {
         <div className="mt-4 overflow-x-auto pb-2">
           <table className="w-full min-w-[760px] text-left">
             <thead>
-              <tr className="bg-white/2 font-label-caps text-label-caps uppercase text-on-surface-variant">
+              <tr className="bg-surface-container-lowest font-label-caps text-label-caps text-on-surface-variant">
                 <th className="px-6 py-3.5 font-semibold sm:px-7">이메일</th>
                 <th className="px-6 py-3.5 font-semibold sm:px-7">생성일</th>
                 <th className="px-6 py-3.5 font-semibold sm:px-7">마지막 로그인</th>
@@ -152,7 +152,7 @@ export default function AdminUsers() {
                 <th className="px-6 py-3.5 font-semibold sm:px-7">삭제</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5 font-body-sm text-body-sm">
+            <tbody className="divide-y divide-outline-variant font-body-sm text-body-sm">
               {users.length === 0 && (
                 <tr>
                   <td colSpan={5} className="px-6 py-14 text-center">

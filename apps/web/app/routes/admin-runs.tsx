@@ -204,7 +204,7 @@ export default function AdminRuns() {
   return (
     <div className="mx-auto max-w-[1440px] space-y-6 p-4 sm:p-8">
       <header>
-        <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">Operations</span>
+        <span className="font-label-caps text-label-caps text-on-surface-variant">수집 운영</span>
         <h1 className="mt-1.5 text-xl font-semibold tracking-tight text-on-surface">수집 실행 현황</h1>
         <p className="mt-1.5 font-body-sm text-body-sm text-on-surface-variant">
           Apify 수집 파이프라인의 실행 상태를 모니터링하고, 브랜드·매체 조합을 골라 수동 수집을 시작합니다.
@@ -213,10 +213,10 @@ export default function AdminRuns() {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {cards.map((s) => (
-          <Panel key={s.label} className="surface-grid p-6 sm:p-7">
+          <Panel key={s.label} className="p-6 sm:p-7">
             <div className="flex items-start justify-between gap-4">
-              <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">{s.label}</span>
-              <span className={`material-symbols-outlined notranslate rounded-lg bg-surface-container-lowest p-2 text-[24px] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] ${s.tone}`}>
+              <span className="font-label-caps text-label-caps text-on-surface-variant">{s.label}</span>
+              <span className={`material-symbols-outlined notranslate rounded-lg bg-surface-container-lowest p-2 text-[24px] ${s.tone}`}>
                 {s.icon}
               </span>
             </div>
@@ -227,7 +227,7 @@ export default function AdminRuns() {
                 text={`${s.delta > 0 ? "+" : ""}${s.delta}${s.label === "성공률" ? "%p" : ""}`}
               />
             </div>
-            <div className="mt-5 h-1 overflow-hidden rounded-full bg-white/5">
+            <div className="mt-5 h-1 overflow-hidden rounded-full bg-surface-container-lowest">
               <div className={`h-full rounded-full ${s.bar} transition-[width] duration-500`} style={{ width: `${s.progress}%` }} />
             </div>
           </Panel>
@@ -257,7 +257,7 @@ export default function AdminRuns() {
             <div className="space-y-5">
               <div className="rounded-xl bg-surface-container-low p-4 sm:p-5">
                 <div className="mb-4 flex items-center justify-between">
-                  <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">매체 빠른 선택</span>
+                  <span className="font-label-caps text-label-caps text-on-surface-variant">매체 빠른 선택</span>
                   <span className="font-label-muted text-label-muted text-on-surface-variant">Meta, Instagram, X, TikTok</span>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -273,8 +273,8 @@ export default function AdminRuns() {
                         disabled={ids.length === 0}
                         onClick={() => togglePlatform(platform)}
                         className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-left transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] ${
-                          checked
-                            ? "bg-primary text-on-primary shadow-[0_2px_8px_rgba(200,164,93,0.35)]"
+ checked
+ ? "bg-primary text-on-primary"
                             : "bg-surface-container-lowest text-on-surface hover:bg-surface-container"
                         } disabled:cursor-not-allowed disabled:opacity-40`}
                       >
@@ -323,8 +323,8 @@ export default function AdminRuns() {
                                 )
                               }
                               className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.98] ${
-                                accountChecked
-                                  ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/40"
+ accountChecked
+ ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/40"
                                   : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
                               }`}
                             >
@@ -342,7 +342,7 @@ export default function AdminRuns() {
 
             <div className="rounded-xl bg-surface-container-low p-5">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">실행 준비</span>
+                <span className="font-label-caps text-label-caps text-on-surface-variant">실행 준비</span>
                 <button
                   type="button"
                   onClick={() => revalidator.revalidate()}
@@ -385,7 +385,7 @@ export default function AdminRuns() {
               </div>
               {actionData && (
                 <div className={`mt-5 flex items-start gap-2.5 rounded-lg p-4 font-body-sm text-body-sm ${
-                  actionData.ok ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
+ actionData.ok ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
                 }`}>
                   <span className="material-symbols-outlined notranslate text-[18px]">
                     {actionData.ok ? "check_circle" : "error"}
@@ -399,7 +399,7 @@ export default function AdminRuns() {
               )}
               <div className="mt-5 rounded-lg bg-surface-container-lowest p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">수집 진행상황</span>
+                  <span className="font-label-caps text-label-caps text-on-surface-variant">수집 진행상황</span>
                   <span className="font-label-muted text-[11px] tabular-nums text-on-surface-variant">{seconds}초 후 자동 갱신</span>
                 </div>
                 <div className="mt-3.5 grid grid-cols-3 gap-2.5">
@@ -434,7 +434,7 @@ export default function AdminRuns() {
                   </div>
                 )}
                 {recentProgressRuns.length > 0 && (
-                  <div className="mt-4 space-y-2.5 border-t border-white/5 pt-4">
+                  <div className="mt-4 space-y-2.5 border-t border-outline-variant pt-4">
                     <div>
                       <span className="font-label-muted text-[11px] text-on-surface-variant">최근 실행</span>
                     </div>
@@ -449,7 +449,7 @@ export default function AdminRuns() {
               <button
                 type="submit"
                 disabled={selectedAccounts.length === 0 || isSubmitting}
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-body-md text-body-md font-semibold text-on-primary shadow-[0_2px_12px_rgba(200,164,93,0.3)] transition-all duration-200 hover:bg-primary-fixed focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 font-body-md text-body-md font-semibold text-on-primary transition-all duration-200 hover:bg-primary-fixed focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/60 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
               >
                 <span className="material-symbols-outlined notranslate text-[20px]">{isSubmitting ? "hourglass_top" : "play_arrow"}</span>
                 {isSubmitting ? "수집 요청 중" : "Apify 수집 시작"}
@@ -484,16 +484,16 @@ export default function AdminRuns() {
         <div className="overflow-x-auto pb-2">
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
-              <tr className="bg-white/2">
+              <tr className="bg-surface-container-lowest">
                 <SortableTh label="브랜드" sortKey="brand" sort={sort} onSort={toggleSort} />
-                <th className="px-6 py-3.5 text-left font-label-caps text-label-caps uppercase text-on-surface-variant sm:px-7">플랫폼</th>
+                <th className="px-6 py-3.5 text-left font-label-caps text-label-caps text-on-surface-variant sm:px-7">플랫폼</th>
                 <SortableTh label="실행 시각" sortKey="startedAt" sort={sort} onSort={toggleSort} />
                 <SortableTh label="상태" sortKey="status" sort={sort} onSort={toggleSort} />
                 <SortableTh label="수집 건수" sortKey="items" sort={sort} onSort={toggleSort} align="right" />
-                <th className="px-6 py-3.5 text-right font-label-caps text-label-caps uppercase text-on-surface-variant sm:px-7">소요 시간</th>
+                <th className="px-6 py-3.5 text-right font-label-caps text-label-caps text-on-surface-variant sm:px-7">소요 시간</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-outline-variant">
               {sortedRuns.map((r) => {
                 const s = STATUS_STYLE[r.status] ?? STATUS_STYLE.done;
                 return (
@@ -540,14 +540,14 @@ function SortableTh({
       <button
         type="button"
         onClick={() => onSort(sortKey)}
-        className={`group inline-flex items-center gap-1 font-label-caps text-label-caps uppercase transition-colors duration-200 focus-visible:outline-hidden focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary/60 ${
-          active ? "text-primary" : "text-on-surface-variant hover:text-on-surface"
+        className={`group inline-flex items-center gap-1 font-label-caps text-label-caps transition-colors duration-200 focus-visible:outline-hidden focus-visible:rounded focus-visible:ring-2 focus-visible:ring-primary/60 ${
+ active ? "text-primary" : "text-on-surface-variant hover:text-on-surface"
         }`}
       >
         {label}
         <span
           className={`material-symbols-outlined notranslate text-[16px] transition-all duration-200 ${
-            active ? `text-primary ${sort.dir === "asc" ? "rotate-180" : ""}` : "opacity-0 group-hover:opacity-50"
+ active ? `text-primary ${sort.dir === "asc" ? "rotate-180" : ""}` : "opacity-0 group-hover:opacity-50"
           }`}
         >
           expand_more
@@ -587,7 +587,7 @@ function RunStatusRow({
   return (
     <div
       className={`flex items-center justify-between gap-2 rounded-lg bg-surface-container-low p-3 ${
-        emphasize ? "shadow-[inset_3px_0_0_rgba(200,164,93,0.75)]" : ""
+ emphasize ? "shadow-[inset_3px_0_0_var(--color-primary)]" : ""
       }`}
     >
       <span className="min-w-0">

@@ -45,8 +45,8 @@ export default function Calendar() {
                     <div
                       key={c.key}
                       className={`min-h-[68px] rounded border p-2 transition-colors sm:min-h-[86px] ${
-                        c.inMonth
-                          ? "border-outline-variant/70 bg-surface-container-lowest hover:border-primary/50"
+ c.inMonth
+ ? "border-outline-variant/70 bg-surface-container-lowest hover:border-primary/50"
                           : "border-transparent bg-transparent"
                       }`}
                     >
@@ -91,7 +91,7 @@ export default function Calendar() {
         <Card className="h-fit p-4 sm:p-container-padding">
           <div className="mb-4 flex items-start justify-between gap-3">
             <div>
-              <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">Format mix</span>
+              <span className="font-label-caps text-label-caps text-on-surface-variant">콘텐츠 형식</span>
               <h3 className="mt-1 font-headline-sm text-headline-sm">콘텐츠 포맷 믹스</h3>
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function Calendar() {
         <Card className="h-fit p-4 sm:p-container-padding">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">Activity mix</span>
+            <span className="font-label-caps text-label-caps text-on-surface-variant">주간 게시 빈도</span>
             <h3 className="mt-1 font-headline-sm text-headline-sm">주간 게시 빈도</h3>
           </div>
           <span className="rounded bg-primary-container/10 px-2 py-1 font-label-muted text-[11px] text-primary">{days.length}일</span>
@@ -189,7 +189,7 @@ function CalendarKpi({ label, value, icon }: { label: string; value: string; ico
   return (
     <Card className="flex items-center justify-between p-4 sm:p-container-padding">
       <div>
-        <p className="font-label-caps text-label-caps uppercase text-on-surface-variant">{label}</p>
+        <p className="font-label-caps text-label-caps text-on-surface-variant">{label}</p>
         <p className="mt-2 font-metric-md text-metric-md tabular-nums">{value}</p>
       </div>
       <span className="material-symbols-outlined notranslate rounded bg-primary-container/10 p-2 text-[24px] text-primary">{icon}</span>

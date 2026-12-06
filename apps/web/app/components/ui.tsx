@@ -21,7 +21,7 @@ export function MediaPlaceholder({
   className?: string;
   format?: "image" | "video" | "carousel";
 }) {
-  const icon = format === "video" ? "play_circle" : format === "carousel" ? "collections" : "image";
+  const icon = format === "video" ? "play_circle" : format === "carousel" ? "view_carousel" : "image";
   return (
     <div className={`relative overflow-hidden bg-surface-container-low ${className}`}>
       <span className="material-symbols-outlined notranslate absolute inset-0 m-auto h-fit w-fit text-[28px] text-outline">

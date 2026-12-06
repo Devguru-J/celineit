@@ -36,18 +36,18 @@ export default function Trends() {
   return (
     <div className="space-y-card-gap p-4 sm:p-container-padding">
       <Card className="overflow-hidden">
-        <div className="surface-grid flex flex-wrap items-center gap-4 border-b border-outline-variant/80 bg-surface-container-low p-4 sm:gap-6 sm:p-container-padding">
+        <div className="flex flex-wrap items-center gap-4 border-b border-outline-variant/80 bg-surface-container-low p-4 sm:gap-6 sm:p-container-padding">
           <BrandLogo
             slug={account.slug}
             name={account.brand}
-            className="h-14 w-14 shrink-0 shadow-[0_12px_24px_rgba(0,0,0,0.28)]"
+            className="h-14 w-14 shrink-0 shadow-xs"
           />
           <div className="min-w-0 flex-1">
-            <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">Trends dashboard</span>
+            <span className="font-label-caps text-label-caps text-on-surface-variant">트렌드</span>
             <div className="flex items-center gap-2">
               <h3 className="font-headline-sm text-headline-sm">{account.brand}</h3>
               {account.platform === "all" ? (
-                <span className="rounded border border-outline-variant/70 bg-surface-container-low px-2 py-0.5 font-label-muted text-[10px] font-bold uppercase text-on-surface-variant">
+                <span className="rounded border border-outline-variant/70 bg-surface-container-low px-2 py-0.5 font-label-muted text-[10px] font-bold text-on-surface-variant">
                   ALL
                 </span>
               ) : (
@@ -62,8 +62,8 @@ export default function Trends() {
                 key={a.slug}
                 to={`/trends?brand=${encodeURIComponent(a.slug)}&platform=all`}
                 className={`flex min-h-10 shrink-0 items-center gap-2 rounded border px-2.5 py-1.5 font-label-muted text-[11px] transition-colors ${
-                  a.brand === account.brand
-                    ? "border-primary/40 bg-primary-container/10 text-primary"
+ a.brand === account.brand
+ ? "border-primary/40 bg-primary-container/10 text-primary"
                     : "border-outline-variant/70 bg-surface-container-lowest/70 text-on-surface-variant hover:border-primary/40"
                 }`}
               >
@@ -77,7 +77,7 @@ export default function Trends() {
           <Link
             to={`/trends?brand=${encodeURIComponent(account.slug)}&platform=all`}
             className={`flex min-h-10 shrink-0 items-center gap-2 rounded border px-3 py-2 font-body-sm text-body-sm transition-colors ${
-              account.platform === "all"
+ account.platform === "all"
                 ? "border-primary/40 bg-primary-container/10 text-primary"
                 : "border-outline-variant/70 bg-surface-container-low text-on-surface-variant hover:border-primary/40"
             }`}
@@ -90,8 +90,8 @@ export default function Trends() {
               key={`${p.platform}-${p.handle}`}
               to={`/trends?brand=${encodeURIComponent(account.slug)}&platform=${p.platform}`}
               className={`flex min-h-10 shrink-0 items-center gap-2 rounded border px-3 py-2 font-body-sm text-body-sm transition-colors ${
-                account.platform === p.platform
-                  ? "border-primary/40 bg-primary-container/10 text-primary"
+ account.platform === p.platform
+ ? "border-primary/40 bg-primary-container/10 text-primary"
                   : "border-outline-variant/70 bg-surface-container-low text-on-surface-variant hover:border-primary/40"
               }`}
             >
@@ -136,7 +136,7 @@ export default function Trends() {
       <div className="grid grid-cols-1 gap-card-gap lg:grid-cols-3">
         <Card className="p-4 sm:p-container-padding lg:col-span-2">
           <div className="mb-4">
-            <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">Insight summary</span>
+            <span className="font-label-caps text-label-caps text-on-surface-variant">인사이트 요약</span>
             <h3 className="mt-1 font-headline-sm text-headline-sm">브랜드 운영 신호</h3>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -153,7 +153,7 @@ export default function Trends() {
 
         <Card className="p-4 sm:p-container-padding">
           <div className="mb-4">
-            <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">Meta Ads</span>
+            <span className="font-label-caps text-label-caps text-on-surface-variant">Meta 광고</span>
             <h3 className="mt-1 font-headline-sm text-headline-sm">광고 라이브러리</h3>
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -197,7 +197,7 @@ export default function Trends() {
                   key={r}
                   onClick={() => setRange(r as 7 | 30 | 90)}
                   className={`min-h-8 rounded px-2.5 font-label-muted text-[11px] transition-colors active:scale-[0.98] ${
-                    range === r ? "bg-primary text-on-primary" : "text-on-surface-variant hover:bg-surface-container-high"
+ range === r ? "bg-primary text-on-primary" : "text-on-surface-variant hover:bg-surface-container-high"
                   }`}
                 >
                   {r}D
@@ -207,7 +207,7 @@ export default function Trends() {
           </div>
           {hasFollowers ? (
             <>
-              <LineChart data={visibleFollowerSeries} stroke="#C8A45D" />
+              <LineChart data={visibleFollowerSeries} stroke="var(--color-primary)" />
               <div className="mt-3 flex justify-between font-label-muted text-[11px] text-on-surface-variant">
                 <span>{visibleFollowerSeries[0]?.date ?? ""}</span>
                 <span>{visibleFollowerSeries.at(-1)?.date ?? ""}</span>
@@ -271,7 +271,7 @@ export default function Trends() {
             <div key={cluster.tag} className="p-4 sm:p-container-padding">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">Cluster</span>
+                  <span className="font-label-caps text-label-caps text-on-surface-variant">클러스터</span>
                   <h3 className="mt-1 font-headline-sm text-headline-sm">{cluster.tag}</h3>
                 </div>
                 <span className="rounded bg-primary-container/10 px-2 py-1 font-label-muted text-[10px] font-semibold text-primary">
@@ -299,7 +299,7 @@ export default function Trends() {
                 {["콘텐츠", "매체", "게시일", "인게이지먼트", "조회수", "상태"].map((h, i) => (
                   <th
                     key={h}
-                    className={`border-b border-outline-variant/80 px-container-padding py-3 font-label-caps text-label-caps uppercase text-on-surface-variant ${i > 1 ? "text-right" : ""}`}
+                    className={`border-b border-outline-variant/80 px-container-padding py-3 font-label-caps text-label-caps text-on-surface-variant ${i > 1 ? "text-right" : ""}`}
                   >
                     {h}
                   </th>
@@ -340,7 +340,7 @@ function TrendMetric({ label, value, icon }: { label: string; value: string; ico
   return (
     <div className="flex items-center justify-between gap-4 p-4 sm:p-container-padding">
       <div>
-        <p className="font-label-caps text-label-caps uppercase text-on-surface-variant">{label}</p>
+        <p className="font-label-caps text-label-caps text-on-surface-variant">{label}</p>
         <p className="mt-2 font-metric-lg text-metric-lg tabular-nums">{value}</p>
       </div>
       <span className="material-symbols-outlined notranslate rounded bg-primary-container/10 p-2 text-[24px] text-primary">{icon}</span>

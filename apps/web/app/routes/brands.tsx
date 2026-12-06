@@ -37,9 +37,9 @@ export default function Brands() {
 
   return (
     <div className="space-y-card-gap p-4 sm:p-container-padding">
-      <Card className="surface-grid flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-container-padding">
+      <Card className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-container-padding">
         <div>
-          <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">Brand registry</span>
+          <span className="font-label-caps text-label-caps text-on-surface-variant">브랜드 목록</span>
           <p className="mt-1 font-body-md text-body-md text-on-surface-variant">모니터링 중인 브랜드 {brands.length}개</p>
         </div>
         {/* 브랜드 등록은 수집기 seed(apps/collector/src/seed.ts) 로 관리 — 화면 내 추가 흐름은 없음 */}
@@ -77,8 +77,8 @@ export default function Brands() {
             <button
               type="button"
               onClick={() => toggleWatch(b.slug)}
-              className={`absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded border border-[#D8C28A]/60 bg-[#F4F4F4]/92 shadow-[0_10px_24px_rgba(0,0,0,0.28)] backdrop-blur-sm transition-colors hover:border-primary/70 ${
-                watchlist.includes(b.slug) ? "text-primary" : "text-on-surface-variant"
+              className={`absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded border border-outline-variant bg-surface/92 shadow-xs backdrop-blur-sm transition-colors hover:border-primary/70 ${
+ watchlist.includes(b.slug) ? "text-primary" : "text-on-surface-variant"
               }`}
               aria-label={`${b.name} watchlist`}
             >
@@ -92,7 +92,7 @@ export default function Brands() {
               <BrandLogo
                 slug={b.slug}
                 name={b.name}
-                className="absolute bottom-3 left-4 z-10 h-14 w-14 border-[#D8C28A]/70 bg-[#F4F4F4]/92 shadow-[0_16px_32px_rgba(0,0,0,0.32)] backdrop-blur-sm sm:left-5"
+                className="absolute bottom-3 left-4 z-10 h-14 w-14 border-outline-variant bg-surface/92 shadow-xs backdrop-blur-sm sm:left-5"
               />
             </div>
             <div className="p-4 sm:p-container-padding">

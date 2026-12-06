@@ -69,7 +69,7 @@ export default function BrandDetail() {
             key={k}
             onClick={() => setKind(k)}
             className={`shrink-0 rounded-full px-3 py-1.5 font-body-sm text-body-sm transition-colors ${
-              kind === k ? "bg-primary text-on-primary" : "bg-surface-container hover:bg-surface-container-high text-on-surface-variant"
+ kind === k ? "bg-primary text-on-primary" : "bg-surface-container hover:bg-surface-container-high text-on-surface-variant"
             }`}
           >
             {k === "all" ? "전체 유형" : k === "ad" ? "광고" : "게시물"}
