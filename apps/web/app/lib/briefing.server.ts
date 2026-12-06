@@ -1,7 +1,8 @@
 // 요약 화면 "아침 브리핑" 데이터 — 스펙 §7(docs/superpowers/specs/2026-12-06-beauty-radar-redesign-design.md).
-// - 기준일: 매체별 최근 성공 수집(collection_runs.status='done')의 JST 날짜. Meta 는 이틀 주기라 시계 기준(어제)으로 자르지 않는다.
-// - 신규 광고: 우리가 처음 관측한 날(ad_presence_daily 최소 date) == Meta 기준일. (ads.first_seen 은 Meta 광고 시작일이라 쓰지 않는다)
-// - 꺼진 광고: 기준일에 was_active=false 행이 기록된 광고.
+// - 기준일: **계정별** 최근 성공 수집(collection_runs.status='done')의 시작 시각 JST 날짜(= 수집기가 presence 에 쓰는 날짜).
+//   한 계정만 수동 재수집해도 다른 계정의 신규·꺼짐이 사라지지 않게 계정 단위로 판단한다. 화면 표기용 매체 기준일은 그중 최신.
+// - 신규 광고: 우리가 처음 관측한 날(ad_presence_daily 최소 date) == 그 광고 계정의 기준일. (ads.first_seen 은 Meta 광고 시작일이라 쓰지 않는다)
+// - 꺼진 광고: 그 계정의 기준일에 was_active=false 행이 기록된 광고.
 // DB 를 인자로 받아 pglite 로 테스트한다(test/briefing.test.ts).
 import { adPresenceDaily, ads, brandAccounts, brands, collectionRuns, postMetricsDaily, posts, type Database } from "@celine/db";
 import { ACTIVE_PLATFORMS, type Platform } from "@celine/shared";
@@ -20,7 +21,7 @@ export type BriefAd = {
   imageUrl: string | null;
   daysActive: number;
   variantCount: number | null;
-  firstSeenByUs: string;
+  firstSeenByUs: string | null; // 신규 광고만 값이 있다
   isActive: boolean;
 };
 
@@ -66,13 +67,14 @@ const jstDate = (d: Date) => new Date(d.getTime() + JST).toISOString().slice(0, 
 const addDays = (date: string, n: number) => new Date(Date.parse(`${date}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / DAY);
 
-function variantOf(raw: unknown): number | null {
-  const n = (raw as { collationCount?: unknown } | null)?.collationCount;
-  return typeof n === "number" && n > 1 ? n : null;
+function variantOf(collation: unknown): number | null {
+  const n = collation == null ? NaN : Number(collation);
+  return Number.isFinite(n) && n > 1 ? n : null;
 }
 
 const adCols = {
   id: ads.id,
+  accountId: ads.brandAccountId,
   brand: brands.name,
   brandSlug: brands.slug,
   platform: brandAccounts.platform,
@@ -80,16 +82,22 @@ const adCols = {
   format: ads.format,
   daysActive: ads.daysActive,
   isActive: ads.isActive,
-  raw: ads.raw,
+  // raw(Apify 원본) 전체 대신 변형 수만 꺼낸다.
+  collation: sql<number | null>`case when jsonb_typeof(${ads.raw}->'collationCount') = 'number' then (${ads.raw}->>'collationCount')::numeric end`,
 };
-type AdRow = { [K in keyof typeof adCols]: unknown } & { id: string; firstSeenByUs: string };
+type AdRow = { [K in keyof typeof adCols]: unknown } & { id: string; accountId: string; firstSeenByUs: string | null };
 
 export async function getBriefing(db: Database, now: Date = new Date()): Promise<Briefing> {
   const today = jstDate(now);
 
   // ── 매체별 성공 수집 → 기준일·직전 수집 시각 ──
   const runs = await db
-    .select({ platform: collectionRuns.platform, finishedAt: collectionRuns.finishedAt })
+    .select({
+      accountId: collectionRuns.brandAccountId,
+      platform: collectionRuns.platform,
+      startedAt: collectionRuns.startedAt,
+      finishedAt: collectionRuns.finishedAt,
+    })
     .from(collectionRuns)
     .where(
       and(
@@ -100,18 +108,18 @@ export async function getBriefing(db: Database, now: Date = new Date()): Promise
       ),
     )
     .orderBy(desc(collectionRuns.finishedAt));
-  const base: Partial<Record<Platform, string>> = {};
-  const latestAt: Partial<Record<Platform, Date>> = {};
+  const accountBase = new Map<string, string>(); // 계정 → 최근 성공 수집 시작일(JST)
+  const base: Partial<Record<Platform, string>> = {}; // 매체 → 계정 기준일 중 최신(표기·지연 판단용)
+  const latestAt: Partial<Record<Platform, Date>> = {}; // 게시물 기준: 매체별 최근·직전 성공 수집 종료 시각
   const prevAt: Partial<Record<Platform, Date>> = {};
   for (const r of runs) {
     const p = r.platform as Platform;
+    const day = jstDate(r.startedAt);
+    if (!accountBase.has(r.accountId)) accountBase.set(r.accountId, day);
+    if (!base[p] || day > base[p]!) base[p] = day;
     const at = r.finishedAt as Date;
-    if (!base[p]) {
-      base[p] = jstDate(at);
-      latestAt[p] = at;
-    } else if (!prevAt[p] && jstDate(at) < base[p]!) {
-      prevAt[p] = at;
-    }
+    if (!latestAt[p]) latestAt[p] = at;
+    else if (!prevAt[p] && jstDate(at) < jstDate(latestAt[p]!)) prevAt[p] = at;
   }
 
   // ── 광고: 처음 관측일 기준 ──
@@ -120,37 +128,49 @@ export async function getBriefing(db: Database, now: Date = new Date()): Promise
     .from(adPresenceDaily)
     .groupBy(adPresenceDaily.adId)
     .as("fp");
-  const adQuery = () =>
+  const withPresence = () =>
     db
       .select({ ...adCols, firstSeenByUs: firstPresence.first })
       .from(ads)
       .innerJoin(firstPresence, eq(firstPresence.adId, ads.id))
       .innerJoin(brandAccounts, eq(brandAccounts.id, ads.brandAccountId))
       .innerJoin(brands, eq(brands.id, brandAccounts.brandId));
+  const plain = () =>
+    db
+      .select({ ...adCols, firstSeenByUs: sql<string | null>`null` })
+      .from(ads)
+      .innerJoin(brandAccounts, eq(brandAccounts.id, ads.brandAccountId))
+      .innerJoin(brands, eq(brands.id, brandAccounts.brandId));
 
-  const metaBase = base.meta_ads;
-  const newAdRows: AdRow[] = metaBase
-    ? await adQuery().where(and(eq(brandAccounts.platform, "meta_ads"), eq(firstPresence.first, metaBase)))
+  const metaAccounts = new Set(runs.filter((r) => r.platform === "meta_ads").map((r) => r.accountId));
+  const metaBases = [...accountBase].filter(([id]) => metaAccounts.has(id)).map(([, d]) => d);
+  const minBase = metaBases.length ? metaBases.reduce((a, b) => (a < b ? a : b)) : null;
+  const newAdRows: AdRow[] = minBase
+    ? (
+        (await withPresence().where(and(eq(brandAccounts.platform, "meta_ads"), gte(firstPresence.first, minBase)))) as AdRow[]
+      ).filter((r) => r.firstSeenByUs === accountBase.get(r.accountId))
     : [];
-  const stoppedIds = metaBase
+  const stoppedIds = minBase
     ? (
         await db
-          .select({ adId: adPresenceDaily.adId })
+          .select({ adId: adPresenceDaily.adId, date: adPresenceDaily.date, accountId: ads.brandAccountId })
           .from(adPresenceDaily)
-          .where(and(eq(adPresenceDaily.date, metaBase), eq(adPresenceDaily.wasActive, false)))
-      ).map((r) => r.adId)
+          .innerJoin(ads, eq(ads.id, adPresenceDaily.adId))
+          .where(and(gte(adPresenceDaily.date, minBase), eq(adPresenceDaily.wasActive, false)))
+      )
+        .filter((r) => r.date === accountBase.get(r.accountId))
+        .map((r) => r.adId)
     : [];
-  const stoppedRows: AdRow[] = stoppedIds.length ? await adQuery().where(inArray(ads.id, stoppedIds)) : [];
-  const longRows: AdRow[] = await adQuery()
-    .where(and(eq(ads.isActive, true), gte(ads.daysActive, LONG_RUNNING_DAYS)))
-    .orderBy(desc(ads.daysActive));
+  const stoppedRows: AdRow[] = stoppedIds.length ? ((await plain().where(inArray(ads.id, stoppedIds))) as AdRow[]) : [];
+  const longWhere = and(eq(ads.isActive, true), gte(ads.daysActive, LONG_RUNNING_DAYS));
+  const [{ n: longCount }] = await db.select({ n: sql<number>`count(*)::int` }).from(ads).where(longWhere);
+  const longRows: AdRow[] = (await plain().where(longWhere).orderBy(desc(ads.daysActive)).limit(6)) as AdRow[];
 
   newAdRows.sort((a, b) => {
-    const va = variantOf(a.raw) ?? -1;
-    const vb = variantOf(b.raw) ?? -1;
+    const va = variantOf(a.collation) ?? -1;
+    const vb = variantOf(b.collation) ?? -1;
     if (va !== vb) return vb - va;
-    if (a.daysActive !== b.daysActive) return (b.daysActive as number) - (a.daysActive as number);
-    return b.firstSeenByUs.localeCompare(a.firstSeenByUs);
+    return (b.daysActive as number) - (a.daysActive as number);
   });
 
   const shownAds = [...newAdRows.slice(0, 12), ...stoppedRows.slice(0, 6), ...longRows.slice(0, 6)];
@@ -164,7 +184,7 @@ export async function getBriefing(db: Database, now: Date = new Date()): Promise
     format: (r.format as Format | null) ?? null,
     imageUrl: adImages.get(r.id) ?? null,
     daysActive: r.daysActive as number,
-    variantCount: variantOf(r.raw),
+    variantCount: variantOf(r.collation),
     firstSeenByUs: r.firstSeenByUs,
     isActive: r.isActive as boolean,
   });
@@ -252,7 +272,7 @@ export async function getBriefing(db: Database, now: Date = new Date()): Promise
       newAds: newAdRows.length,
       newPosts: postRows.length,
       stoppedAds: stoppedRows.length,
-      longRunning: longRows.length,
+      longRunning: longCount,
     },
     newAds: newAdRows.slice(0, 12).map(toAd),
     newPosts: shownPosts.map((p) => ({
@@ -268,7 +288,7 @@ export async function getBriefing(db: Database, now: Date = new Date()): Promise
       views: metrics.get(p.id)?.views ?? null,
     })),
     stoppedAds: stoppedRows.slice(0, 6).map(toAd),
-    longRunning: longRows.slice(0, 6).map(toAd),
+    longRunning: longRows.map(toAd),
     trends: { formatShare, discount: { matched: weekAds.filter((a) => a.copy && DISCOUNT_RE.test(a.copy)).length, total: weekAds.length }, hashtags },
     stale,
   };

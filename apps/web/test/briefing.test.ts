@@ -22,12 +22,18 @@ async function account(platform: Platform, slug = "anua") {
   const [a] = await db.insert(brandAccounts).values({ brandId: b.id, platform, handle: `@${slug}` }).returning();
   return a.id;
 }
-async function run(accountId: string, platform: Platform, finishedAt: string, status: "done" | "error" = "done") {
+async function run(
+  accountId: string,
+  platform: Platform,
+  finishedAt: string,
+  status: "done" | "error" = "done",
+  startedAt?: string,
+) {
   await db.insert(collectionRuns).values({
     brandAccountId: accountId,
     platform,
     status,
-    startedAt: new Date(new Date(finishedAt).getTime() - 180_000),
+    startedAt: startedAt ? new Date(startedAt) : new Date(new Date(finishedAt).getTime() - 180_000),
     finishedAt: new Date(finishedAt),
   });
 }
@@ -177,5 +183,37 @@ describe("getBriefing", () => {
     const b = await getBriefing(db, NOW);
     expect(b.stale.find((s) => s.platform === "meta_ads")).toEqual({ platform: "meta_ads", lastDone: "2026-12-02" });
     expect(b.stale.find((s) => s.platform === "instagram")).toBeUndefined();
+  });
+  it("base day is per account (manual re-collect of one account keeps others)", async () => {
+    const a = await account("meta_ads", "anua");
+    const v = await account("meta_ads", "vt");
+    await run(a, "meta_ads", "2026-12-05T03:10:00Z");
+    await run(v, "meta_ads", "2026-12-05T03:12:00Z");
+    await run(a, "meta_ads", "2026-12-06T02:30:00Z"); // 수동 재수집: Anua 만
+    const aNew = await ad(a, { presence: [{ date: "2026-12-06" }] });
+    const vNew = await ad(v, { presence: [{ date: "2026-12-05" }] });
+    const vStopped = await ad(v, { isActive: false, presence: [{ date: "2026-12-01" }, { date: "2026-12-05", active: false }] });
+    const b = await getBriefing(db, NOW);
+    expect(new Set(b.newAds.map((x) => x.id))).toEqual(new Set([aNew, vNew]));
+    expect(b.stoppedAds.map((x) => x.id)).toEqual([vStopped]);
+    expect(b.base.meta_ads).toBe("2026-12-06");
+  });
+
+  it("base day follows run start (presence date), not finish across JST midnight", async () => {
+    const acc = await account("meta_ads");
+    await run(acc, "meta_ads", "2026-12-05T15:05:00Z", "done", "2026-12-05T14:58:00Z"); // JST 12/5 23:58 → 12/6 00:05
+    const x = await ad(acc, { presence: [{ date: "2026-12-05" }] });
+    const b = await getBriefing(db, NOW);
+    expect(b.newAds.map((a) => a.id)).toEqual([x]);
+  });
+
+  it("long running count exceeds shown list", async () => {
+    const acc = await account("meta_ads");
+    await run(acc, "meta_ads", "2026-12-06T02:00:00Z");
+    for (let i = 0; i < 8; i++) await ad(acc, { daysActive: 20 + i, presence: [{ date: "2026-11-10" }] });
+    const b = await getBriefing(db, NOW);
+    expect(b.counts.longRunning).toBe(8);
+    expect(b.longRunning).toHaveLength(6);
+    expect(b.longRunning[0].daysActive).toBe(27);
   });
 });
